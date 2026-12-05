@@ -50,6 +50,16 @@
       if (p.kgPerM != null && !(Number(p.kgPerM) >= 0)) return `“${p.az}” profilinin çəkisi yanlışdır.`;
     }
     if (d.series.some((s) => !String(s.name || '').trim())) return 'Adı boş olan seriya var.';
+    const L = d.layout;
+    if (!L || !Array.isArray(L.templates) || !L.templates.length) return 'Etiket şablonu yoxdur.';
+    for (const t of L.templates) {
+      const nm = `“${t.name || t.id}” şablonu`;
+      if (!t.id || !Array.isArray(t.rows) || !Array.isArray(t.cols) || !t.rows.length || !t.cols.length || !Array.isArray(t.cells)) return nm + ' zədələnib.';
+      if ([...t.rows, ...t.cols].some((x) => !(Number(x) > 0))) return nm + ': sətir/sütun ölçüsü yanlışdır.';
+      if (!(t.width >= 10 && t.height >= 10)) return nm + ': etiket ölçüsü yanlışdır.';
+      for (const c of t.cells) if (!(c.r >= 0 && c.c >= 0 && c.r + (c.rs || 1) <= t.rows.length && c.c + (c.cs || 1) <= t.cols.length)) return nm + ': xana şəbəkədən kənara çıxır.';
+    }
+    if (new Set(L.templates.map((t) => t.id)).size !== L.templates.length) return 'Eyni ID-li iki şablon var.';
     return '';
   }
 
@@ -90,10 +100,18 @@
     else if (S.tab === 'series') v.innerHTML = viewSeries();
     else if (S.tab === 'shifts') v.innerHTML = viewShifts();
     else if (S.tab === 'company') { v.innerHTML = viewCompany(); companyPreview(); }
+    else if (S.tab === 'design') Designer.mount(v, designerCtx);
     else v.innerHTML = viewPairs(S.tab);
+    $('main').classList.toggle('wide', S.tab === 'design');
     v.querySelectorAll('table.stack').forEach((t) => { const h = [...t.rows[0].cells].map((c) => c.textContent); [...t.tBodies[0].rows].forEach((r) => [...r.cells].forEach((c, i) => { c.dataset.l = h[i] || ''; })); });
     status();
   }
+
+  /* ---------- Label designer (js/designer.js) ---------- */
+  const designerCtx = {
+    data: () => S.data, changed: () => status(), imgSrc, addPending, processImage, pickFile,
+    msg: (t, k) => appMsg(t, k), captionNames: CAPTIONS,
+  };
 
   /* ---------- Profiles ---------- */
   function viewProfiles() {
@@ -152,9 +170,11 @@
   /* ---------- Series ---------- */
   function viewSeries() {
     const d = S.data;
-    return `<p class="muted">Seriya adı etiketin “Seriya adı” xanasına yazılır. Profilləri olan seriya silinə bilməz — əvvəl profilləri başqa seriyaya keçirin və ya silin.</p>
-    <div class="card" style="padding:6px 10px"><table class="list"><thead><tr><th>Seriya adı</th><th style="text-align:right">Profil sayı</th><th></th></tr></thead><tbody>
-    ${d.series.map((s, i) => { const n = d.profiles.filter((p) => p.series === s.id).length; return `<tr><td><input data-bind="series.${i}.name" value="${esc(s.name)}" aria-label="Seriya adı"></td><td class="num">${n}</td>
+    const T = d.layout.templates, defName = (T.find((t) => t.id === d.layout.default) || T[0] || {}).name || '';
+    const tplSel = (s, i) => `<select data-bind="series.${i}.layout" aria-label="Etiket şablonu"><option value="">Əsas şablon (${esc(defName)})</option>${T.map((t) => `<option value="${esc(t.id)}"${t.id === s.layout ? ' selected' : ''}>${esc(t.name)}</option>`).join('')}</select>`;
+    return `<p class="muted">Seriya adı etiketin “Seriya adı” xanasına yazılır. Profilləri olan seriya silinə bilməz — əvvəl profilləri başqa seriyaya keçirin və ya silin. Hər seriya üçün ayrıca etiket şablonu seçmək olar (şablonlar “Etiket dizaynı” bölməsindədir).</p>
+    <div class="card" style="padding:6px 10px"><table class="list"><thead><tr><th>Seriya adı</th><th>Etiket şablonu</th><th style="text-align:right">Profil sayı</th><th></th></tr></thead><tbody>
+    ${d.series.map((s, i) => { const n = d.profiles.filter((p) => p.series === s.id).length; return `<tr><td><input data-bind="series.${i}.name" value="${esc(s.name)}" aria-label="Seriya adı"></td><td>${tplSel(s, i)}</td><td class="num">${n}</td>
       <td class="act">${moveBtns('series', i, d.series.length)} <button type="button" class="danger" data-act="del" data-list="series" data-i="${i}" ${n || d.series.length < 2 ? 'disabled title="Bu seriyada profil var"' : ''}>Sil</button></td></tr>`; }).join('')}
     </tbody></table></div><button type="button" class="add" data-act="add" data-list="series">+ Yeni seriya</button>`;
   }
@@ -285,12 +305,12 @@
     try {
       const d = E.ensureLayout(JSON.parse(await f.text())); const err = validate(d); if (err) throw new Error(err);
       if (!confirm('Cari məlumatlar idxal edilən faylla əvəz olunsun? (Yayımlayana qədər sayt dəyişməyəcək)')) return;
-      S.data = d; render(); appMsg('Fayl idxal olundu. Yoxlayıb “Yayımla” düyməsini basın.', 'ok');
+      S.data = d; Designer.reset(); render(); appMsg('Fayl idxal olundu. Yoxlayıb “Yayımla” düyməsini basın.', 'ok');
     } catch (err) { appMsg('İdxal alınmadı: ' + err.message); }
   });
   $('discardBtn').addEventListener('click', () => {
     if (!confirm('Bütün yayımlanmamış dəyişikliklər silinsin?')) return;
-    S.data = JSON.parse(S.origStr); render(); appMsg('Dəyişikliklər ləğv olundu.', 'ok');
+    S.data = JSON.parse(S.origStr); Designer.reset(); render(); appMsg('Dəyişikliklər ləğv olundu.', 'ok');
   });
   $('publishBtn').addEventListener('click', publish);
 

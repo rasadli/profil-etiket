@@ -54,10 +54,17 @@ class MockGitHub:
         return json.loads(self.files["data/data.json"].decode())
 
     def handle(self, route, request):
+        try:
+            return self._handle(route, request)
+        except Exception:  # never let a test request reach the real api.github.com
+            import traceback; traceback.print_exc()
+            return route.fulfill(status=500, json={"message": "mock error"})
+
+    def _handle(self, route, request):
         path = request.url.split("api.github.com", 1)[1].split("?")[0]
         method = request.method
         self.calls.append((method, path))
-        if not request.headers.get("authorization", "").startswith("Bearer "):
+        if not request.all_headers().get("authorization", "").startswith("Bearer "):
             return route.fulfill(status=401, json={"message": "Bad credentials"})
         base = "/repos/o/r"
         body = json.loads(request.post_data) if request.post_data else None
@@ -118,8 +125,7 @@ def attach(page, gh=None, serve_data=True):
                 if path == "data/data.json":
                     return route.fulfill(body=gh.files[path], content_type="application/json")
                 return route.continue_()
-            page.route("**/data/data.json*", data_route)
-            page.route("**/images/**", data_route)
+            page.route(lambda u: "api.github.com" not in u and ("/data/data.json" in u or "/images/" in u), data_route)
     return errors
 
 

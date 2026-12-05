@@ -1,0 +1,61 @@
+/* Label designer ("Etiket dizaynı" tab in admin.html). Desktop only; phones get a message. */
+.main.wide{max-width:1680px}
+.dz-small{display:none}
+.dz{display:grid;gap:12px}
+.dz-bar{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.dz-grp{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.dz-grp .f{margin:0 4px 0 6px}
+.dz-grp select{width:auto;min-width:180px;min-height:36px;padding:5px 8px}
+.dz-bar button,.dz-props button{min-height:36px;padding:4px 11px;font-size:14px}
+.dz-grp .chk{font-size:14px;margin:0 6px}
+.dz-main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:12px;align-items:start}
+.dz-stage{background:repeating-linear-gradient(45deg,transparent 0 10px,light-dark(#0000000a,#ffffff08) 10px 20px);border-radius:12px;padding:14px;overflow:auto;min-height:300px}
+.dz-sheet{display:grid;grid-template-columns:34px auto;grid-template-rows:30px auto;width:max-content;user-select:none}
+.dz-corner{background:light-dark(#e4e8eb,#2b3135);border-radius:6px 0 0 0}
+.dz-ch,.dz-rh{position:relative;background:light-dark(#e4e8eb,#2b3135);color:var(--mute);font-size:11px;line-height:1.1}
+.dz-ch{height:30px;border-radius:0 6px 0 0}.dz-rh{width:34px;border-radius:0 0 0 6px}
+.dz-hc,.dz-hr{position:absolute;display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;overflow:hidden;box-sizing:border-box}
+.dz-hc{top:0;height:30px;flex-direction:column;gap:0;border-right:1px solid var(--line)}
+.dz-hr{left:0;width:34px;flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
+.dz-hc b,.dz-hr b{color:var(--ink);font-size:12px}
+.dz-hc.on,.dz-hr.on{background:light-dark(#fbd9c4,#5a3a26);color:var(--ink)}
+.dz-hcs,.dz-hrs{position:absolute;z-index:2}
+.dz-hcs{top:0;width:8px;height:30px;cursor:col-resize}
+.dz-hrs{left:0;height:8px;width:34px;cursor:row-resize}
+.dz-hcs:hover,.dz-hrs:hover{background:var(--accent)}
+.dz-canvas{position:relative;box-shadow:0 2px 0 #0002,0 12px 30px #0003;cursor:cell;outline:none}
+.dz-canvas:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.dz-lab .label{transform-origin:0 0;position:absolute;left:0;top:0}
+.dz-ov{position:absolute;inset:0;pointer-events:none}
+.dz-gv,.dz-gh{position:absolute;border:0 dashed #2a8fd680}
+.dz-gv{border-left-width:1px}.dz-gh{border-top-width:1px}
+.dz-sel{position:absolute;border:2px solid var(--accent);background:#e8743b1f;box-sizing:border-box}
+.dz-tip{position:fixed;z-index:20;background:#16191c;color:#fff;font-size:13px;padding:4px 8px;border-radius:6px;pointer-events:none;white-space:nowrap}
+.dz-help{margin:10px 0 0;font-size:13px}
+.dz-props{display:grid;gap:10px;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
+.dz-sec{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px}
+.dz-sec[open]{gap:10px}
+.dz-sec summary{cursor:pointer;font-weight:650;min-height:28px}
+.dz-sec>*:not(summary){margin:0}
+.dz-ref{margin-left:6px;font-family:ui-monospace,Consolas,monospace;color:var(--accent)}
+.dz-props input,.dz-props select,.dz-props textarea{min-height:36px;padding:5px 8px;font-size:15px}
+.dz-props input[type=color]{padding:2px;min-height:36px;height:36px;cursor:pointer}
+.dz-props input[type=checkbox]{min-height:18px;height:18px;width:18px}
+.dz-props .f{font-size:13px;margin-bottom:2px}
+.dz-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dz-three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.dz-four{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.dz-fs{display:grid;grid-template-columns:1fr 70px;gap:6px}
+.dz-note{font-size:12.5px;line-height:1.4}
+.dz-tg{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.dz-tg .sp{flex:1}
+.dz-tg .tg{min-width:36px;padding:4px 8px}
+.dz-tg .tg.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.dz-tg input[type=color]{width:40px}
+.dz-bd{font-size:13px}.dz-bd th,.dz-bd td{padding:3px 4px}
+.dz-bd input[type=number]{width:64px}
+.dz-bd input[type=color]{width:40px}
+.dz-props .chk{font-size:14px}
+
+/* last, so it wins over .dz{display:grid} */
+@media(max-width:1099px){.dz{display:none}.dz-small{display:block}}
