@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Etiket — Admin</title>
+<link rel="stylesheet" href="css/app.css">
+<style>
+.main{max-width:1240px;margin:0 auto;padding:20px max(3vw,16px) 60px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.login{max-width:560px;margin:40px auto;display:grid;gap:14px}
+.login h2{margin:0;font-size:26px;line-height:1.1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px}
+details.help{font-size:15px;color:var(--mute)}details.help summary{cursor:pointer;color:var(--ink);font-weight:600;min-height:32px}
+details.help ol{padding-left:20px;margin:8px 0}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.bar .sp{flex:1}
+.badge{font-size:14px;padding:6px 12px;border-radius:999px;background:light-dark(#e4e8eb,#2b3135);color:var(--mute);font-weight:600;white-space:nowrap}
+.badge.dirty{background:var(--peach);color:#5a2a0c}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line);margin-bottom:18px}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--mute);white-space:nowrap;flex:none}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+.tools select,.tools input{width:auto;flex:1 1 200px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.act{white-space:nowrap;text-align:right}
+td.act button{min-height:36px;padding:4px 10px;font-size:14px}
+.thumb{width:64px;height:42px;object-fit:contain;background:#fff;border-radius:4px;border:1px solid var(--line);display:block}
+.nothumb{width:64px;height:42px;border:1px dashed var(--line);border-radius:4px;display:grid;place-items:center;font-size:11px;color:var(--mute)}
+.list td input{min-height:38px;padding:6px 9px}
+.add{margin-top:12px}
+dialog{border:0;border-radius:14px;padding:0;width:min(980px,96vw);background:var(--panel);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0008}
+.dlg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;padding:20px}
+.dlg h3{margin:0 0 4px;font-size:20px}
+.dlgf{display:grid;gap:12px;align-content:start}
+.imgbox{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.imgbox img{width:120px;height:78px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:6px}
+.dlgfoot{display:flex;gap:10px;justify-content:flex-end;padding:14px 20px;border-top:1px solid var(--line)}
+.mini{background:repeating-linear-gradient(45deg,transparent 0 10px,light-dark(#0000000a,#ffffff08) 10px 20px);border-radius:10px;padding:12px;overflow:hidden}
+.mini .box{position:relative}.mini .label{position:absolute;left:0;top:0;transform-origin:0 0}
+.sec{display:grid;gap:16px}
+.sec h3{margin:6px 0 0;font-size:17px}
+.media{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.media .card img{max-width:100%;height:110px;object-fit:contain;display:block;background:#fff;border-radius:6px;margin-bottom:10px}
+.overlay{position:fixed;inset:0;background:#0007;display:grid;place-items:center;z-index:9;color:#fff;font-size:18px}
+@media(max-width:760px){.dlg{grid-template-columns:minmax(0,1fr)}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="images/logo.png" alt="Veliev">
+  <h1>Admin paneli</h1>
+  <span class="sp"></span>
+  <a href="index.html">Etiket səhifəsi</a>
+  <button class="link hidden" id="logout" type="button">Çıxış</button>
+</header>
+
+<main class="main">
+  <!-- Login -->
+  <form class="card login" id="loginForm" autocomplete="off">
+    <h2>Daxil olun</h2>
+    <p class="muted" style="margin:0">Dəyişikliklər GitHub repozitoriyanıza commit kimi yazılır. Bunun üçün yazma icazəsi olan GitHub token lazımdır. Token yalnız bu brauzerdə saxlanılır və yalnız api.github.com-a göndərilir.</p>
+    <div class="grid2">
+      <div><label class="f" for="gOwner">GitHub istifadəçi / təşkilat</label><input id="gOwner" required spellcheck="false"></div>
+      <div><label class="f" for="gRepo">Repozitoriya</label><input id="gRepo" required spellcheck="false"></div>
+    </div>
+    <div><label class="f" for="gBranch">Branch (boş qalsa — əsas branch)</label><input id="gBranch" spellcheck="false" placeholder="main"></div>
+    <div><label class="f" for="gToken">GitHub token</label><input id="gToken" type="password" required spellcheck="false" autocomplete="off" placeholder="github_pat_…"></div>
+    <label class="chk"><input type="checkbox" id="gRemember"> Bu kompüterdə yadda saxla (yalnız şəxsi kompüterdə)</label>
+    <div id="loginMsg" class="msg err hidden" role="alert"></div>
+    <button class="pri" type="submit">Daxil ol</button>
+    <button type="button" id="offline">Token olmadan bax (yalnız JSON ixracı)</button>
+    <details class="help"><summary>Token necə yaradılır?</summary>
+      <ol>
+        <li>GitHub → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token.</li>
+        <li>Repository access: <b>Only select repositories</b> → bu saytın repozitoriyası.</li>
+        <li>Permissions → Repository permissions → <b>Contents: Read and write</b>. Başqa heç nə lazım deyil.</li>
+        <li>Müddət (expiration) seçin, tokeni kopyalayıb bura yapışdırın.</li>
+      </ol>
+      Ünvan: https://github.com/settings/personal-access-tokens/new
+    </details>
+  </form>
+
+  <!-- Editor -->
+  <section id="app" class="hidden">
+    <div class="bar">
+      <span class="badge" id="status">Dəyişiklik yoxdur</span>
+      <span class="sp"></span>
+      <button type="button" id="exportBtn">JSON ixrac</button>
+      <button type="button" id="importBtn">JSON idxal</button>
+      <input type="file" id="importFile" accept="application/json,.json" class="hidden">
+      <button type="button" id="discardBtn" class="danger">Dəyişiklikləri ləğv et</button>
+      <button type="button" id="publishBtn" class="pri">Yayımla</button>
+    </div>
+    <div id="appMsg" class="msg hidden" role="status"></div>
+    <nav class="tabs" role="tablist" id="tabs">
+      <button role="tab" data-t="profiles">Profillər</button>
+      <button role="tab" data-t="series">Seriyalar</button>
+      <button role="tab" data-t="bodyColors">Gövdə rəngləri</button>
+      <button role="tab" data-t="laminations">Üzləmə rəngləri</button>
+      <button role="tab" data-t="rubbers">Rezin növləri</button>
+      <button role="tab" data-t="shifts">Növbələr</button>
+      <button role="tab" data-t="company">Şirkət və etiket</button>
+    </nav>
+    <div id="view"></div>
+  </section>
+</main>
+
+<dialog id="dlg"><form method="dialog" id="dlgForm">
+  <div class="dlg">
+    <div class="dlgf">
+      <h3 id="dlgTitle">Profil</h3>
+      <div><label class="f" for="pSeries">Seriya</label><select id="pSeries"></select></div>
+      <div><label class="f" for="pAz">Ad (Azərbaycanca)</label><input id="pAz" required></div>
+      <div><label class="f" for="pEn">Ad (İngiliscə)</label><input id="pEn"></div>
+      <div class="grid2">
+        <div><label class="f" for="pCode">Kod</label><input id="pCode"></div>
+        <div><label class="f" for="pKg">Çəki, kq/m</label><input id="pKg" type="number" step="0.001" min="0" inputmode="decimal"></div>
+      </div>
+      <div><label class="f" for="pRubber">Rezin növü</label><select id="pRubber"></select></div>
+      <div><span class="f">Profil şəkli</span>
+        <div class="imgbox"><img id="pImg" alt="" class="hidden"><span id="pNoImg" class="muted">Şəkil yoxdur</span>
+          <button type="button" id="pImgBtn">Şəkil seç</button><button type="button" id="pImgDel" class="danger">Sil</button>
+          <input type="file" id="pImgFile" accept="image/png,image/jpeg,image/webp" class="hidden"></div></div>
+      <div id="dlgMsg" class="msg err hidden" role="alert"></div>
+    </div>
+    <div><span class="f">Etiket önizləməsi</span><div class="mini"><div class="box" id="dlgPv"></div></div></div>
+  </div>
+  <div class="dlgfoot"><button type="button" id="dlgCancel">Ləğv et</button><button type="submit" class="pri" id="dlgSave">Yadda saxla</button></div>
+</form></dialog>
+
+<div id="busy" class="overlay hidden"><div id="busyTxt">Yayımlanır…</div></div>
+<script src="vendor/qrcode.js"></script>
+<script src="js/common.js"></script>
+<script src="js/github.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

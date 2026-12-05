@@ -1,0 +1,721 @@
+{
+ "version": 1,
+ "company": {
+  "madeIn": "Made in Azerbaijan",
+  "phone": "+994505554141",
+  "website": "WWW.VELIEV.AZ",
+  "qrText": "https://veliev.az/",
+  "logo": "images/logo.png",
+  "qr": "images/qr.png"
+ },
+ "defaults": {
+  "length": 6,
+  "pieces": 4
+ },
+ "series": [
+  {
+   "id": "s1",
+   "name": "MAXİMUS"
+  },
+  {
+   "id": "s2",
+   "name": "LEYSAN"
+  },
+  {
+   "id": "s3",
+   "name": "TUFAN"
+  },
+  {
+   "id": "s4",
+   "name": "PİMAPEN S60"
+  },
+  {
+   "id": "s5",
+   "name": "GİLAVAR"
+  },
+  {
+   "id": "s6",
+   "name": "PROPVC"
+  },
+  {
+   "id": "s7",
+   "name": "BOSFOR"
+  },
+  {
+   "id": "s8",
+   "name": "KÖMƏKÇİLƏR"
+  }
+ ],
+ "profiles": [
+  {
+   "id": "p01",
+   "series": "s2",
+   "az": "ÇƏRÇİVƏ (E7L)",
+   "en": "FRAME",
+   "code": "-----",
+   "kgPerM": 1.38,
+   "rubber": "r1",
+   "image": "images/profiles/p01.jpg"
+  },
+  {
+   "id": "p02",
+   "series": "s2",
+   "az": "ORTA BAĞLANTI (E7L)",
+   "en": "MULLION",
+   "code": "-----",
+   "kgPerM": 1.565,
+   "rubber": "r1",
+   "image": "images/profiles/p02.jpg"
+  },
+  {
+   "id": "p03",
+   "series": "s2",
+   "az": "PƏNCƏRƏ QANAD (E7L)",
+   "en": "WINDOW SASH",
+   "code": "-----",
+   "kgPerM": 1.53,
+   "rubber": "r1",
+   "image": "images/profiles/p03.jpg"
+  },
+  {
+   "id": "p04",
+   "series": "s2",
+   "az": "QAPI QANAD (E7L)",
+   "en": "DOOR SASH",
+   "code": "-----",
+   "kgPerM": 1.83,
+   "rubber": "r1",
+   "image": "images/profiles/p04.jpg"
+  },
+  {
+   "id": "p05",
+   "series": "s2",
+   "az": "ÇÖL QAPI QANAD (E7L)",
+   "en": "EXTERIOR DOOR SASH",
+   "code": "-----",
+   "kgPerM": 1.83,
+   "rubber": "r1",
+   "image": "images/profiles/p05.jpg"
+  },
+  {
+   "id": "p06",
+   "series": "s2",
+   "az": "ŞTAPİK 20MM (E7L)",
+   "en": "20 MM GLAZING BEAD",
+   "code": "-----",
+   "kgPerM": 0.265,
+   "rubber": "r0",
+   "image": ""
+  },
+  {
+   "id": "p07",
+   "series": "s2",
+   "az": "ŞTAPİK 24MM (E7L)",
+   "en": "24 MM GLAZING BEAD",
+   "code": "-----",
+   "kgPerM": 0.27,
+   "rubber": "r0",
+   "image": ""
+  },
+  {
+   "id": "p08",
+   "series": "s2",
+   "az": "ŞTAPİK 30MM (E7L)",
+   "en": "30 MM GLAZING BEAD",
+   "code": "-----",
+   "kgPerM": 0.245,
+   "rubber": "r0",
+   "image": ""
+  },
+  {
+   "id": "p09",
+   "series": "s1",
+   "az": "ÇƏRÇİVƏ (P7)",
+   "en": "FRAME",
+   "code": "-----",
+   "kgPerM": 1.49,
+   "rubber": "r1",
+   "image": "images/profiles/p09.jpg"
+  },
+  {
+   "id": "p10",
+   "series": "s1",
+   "az": "ORTA BAĞLANTI (P7)",
+   "en": "MULLION",
+   "code": "-----",
+   "kgPerM": 1.56,
+   "rubber": "r1",
+   "image": "images/profiles/p10.jpg"
+  },
+  {
+   "id": "p11",
+   "series": "s1",
+   "az": "PƏNCƏRƏ QANAD (P7)",
+   "en": "WINDOW SASH",
+   "code": "-----",
+   "kgPerM": 1.53,
+   "rubber": "r1",
+   "image": "images/profiles/p11.jpg"
+  },
+  {
+   "id": "p12",
+   "series": "s1",
+   "az": "QANAD DAMQALI (P7)",
+   "en": "DECOR WINDOW SASH",
+   "code": "-----",
+   "kgPerM": 1.57,
+   "rubber": "r1",
+   "image": ""
+  },
+  {
+   "id": "p13",
+   "series": "s1",
+   "az": "QAPI QANAD (P7)",
+   "en": "DOOR SASH",
+   "code": "-----",
+   "kgPerM": 1.92,
+   "rubber": "r1",
+   "image": "images/profiles/p13.jpg"
+  },
+  {
+   "id": "p14",
+   "series": "s1",
+   "az": "ŞTAPİK 20MM (P7)",
+   "en": "20 MM GLAZING BEAD",
+   "code": "-----",
+   "kgPerM": 0.195,
+   "rubber": "r0",
+   "image": ""
+  },
+  {
+   "id": "p15",
+   "series": "s3",
+   "az": "ÇƏRÇİVƏ (E7T)",
+   "en": "FRAME",
+   "code": "-----",
+   "kgPerM": 1.24,
+   "rubber": "r1",
+   "image": ""
+  },
+  {
+   "id": "p16",
+   "series": "s3",
+   "az": "ORTA BAĞLANTI (E7T)",
+   "en": "MULLION",
+   "code": "-----",
+   "kgPerM": null,
+   "rubber": "r1",
+   "image": ""
+  },
+  {
+   "id": "p17",
+   "series": "s3",
+   "az": "PƏNCƏRƏ QANAD (E7T)",
+   "en": "WINDOW SASH",
+   "code": "-----",
+   "kgPerM": null,
+   "rubber": "r1",
+   "image": ""
+  },
+  {
+   "id": "p18",
+   "series": "s3",
+   "az": "QAPI QANAD (E7T)",
+   "en": "DOOR SASH",
+   "code": "-----",
+   "kgPerM": null,
+   "rubber": "r1",
+   "image": ""
+  },
+  {
+   "id": "p19",
+   "series": "s3",
+   "az": "ŞTAPİK 20MM (E7T)",
+   "en": "20 MM GLAZING BEAD",
+   "code": "-----",
+   "kgPerM": null,
+   "rubber": "r0",
+   "image": ""
+  },
+  {
+   "id": "p20",
+   "series": "s4",
+   "az": "ÇƏRÇİVƏ (P6)",
+   "en": "FRAME",
+   "code": "-----",
+   "kgPerM": 1.265,
+   "rubber": "r1",
+   "image": "images/profiles/p20.jpg"
+  },
+  {
+   "id": "p21",
+   "series": "s4",
+   "az": "ORTA BAĞLANTI (P6)",
+   "en": "MULLION",
+   "code": "-----",
+   "kgPerM": 1.41,
+   "rubber": "r1",
+   "image": "images/profiles/p21.jpg"
+  },
+  {
+   "id": "p22",
+   "series": "s4",
+   "az": "PƏNCƏRƏ QANAD (P6)",
+   "en": "WINDOW SASH",
+   "code": "-----",
+   "kgPerM": 1.41,
+   "rubber": "r1",
+   "image": "images/profiles/p22.jpg"
+  },
+  {
+   "id": "p23",
+   "series": "s4",
+   "az": "QAPI QANAD (P6)",
+   "en": "DOOR SASH",
+   "code": "-----",
+   "kgPerM": 1.71,
+   "rubber": "r1",
+   "image": "images/profiles/p23.jpg"
+  },
+  {
+   "id": "p24",
+   "series": "s4",
+   "az": "ŞTAPİK 24MM (P6)",
+   "en": "24 MM GLAZING BEAD",
+   "code": "-----",
+   "kgPerM": 0.215,
+   "rubber": "r0",
+   "image": "images/profiles/p24.jpg"
+  },
+  {
+   "id": "p25",
+   "series": "s5",
+   "az": "ÇƏRÇİVƏ (E6)",
+   "en": "FRAME",
+   "code": "-----",
+   "kgPerM": 1.02,
+   "rubber": "r1",
+   "image": "images/profiles/p25.jpg"
+  },
+  {
+   "id": "p26",
+   "series": "s5",
+   "az": "ORTA BAĞLANTI (E6)",
+   "en": "MULLION",
+   "code": "-----",
+   "kgPerM": 1.17,
+   "rubber": "r1",
+   "image": "images/profiles/p26.jpg"
+  },
+  {
+   "id": "p27",
+   "series": "s5",
+   "az": "PƏNCƏRƏ QANAD (E6)",
+   "en": "WINDOW SASH",
+   "code": "-----",
+   "kgPerM": 1.195,
+   "rubber": "r1",
+   "image": "images/profiles/p27.jpg"
+  },
+  {
+   "id": "p28",
+   "series": "s5",
+   "az": "QAPI QANAD (E6)",
+   "en": "DOOR SASH",
+   "code": "-----",
+   "kgPerM": 1.52,
+   "rubber": "r1",
+   "image": "images/profiles/p28.jpg"
+  },
+  {
+   "id": "p29",
+   "series": "s5",
+   "az": "ÇÖL QAPI QANAD (E6)",
+   "en": "EXTERIOR DOOR SASH",
+   "code": "-----",
+   "kgPerM": null,
+   "rubber": "r1",
+   "image": ""
+  },
+  {
+   "id": "p30",
+   "series": "s5",
+   "az": "ŞTAPİK 4MM (E6)",
+   "en": "4 MM GLAZING BEAD",
+   "code": "-----",
+   "kgPerM": 0.275,
+   "rubber": "r0",
+   "image": "images/profiles/p30.jpg"
+  },
+  {
+   "id": "p31",
+   "series": "s5",
+   "az": "ŞTAPİK DÜZ 20MM (E6)",
+   "en": "20MM FLAT GLAZING BEAD",
+   "code": "-----",
+   "kgPerM": 0.21,
+   "rubber": "r0",
+   "image": "images/profiles/p31.jpg"
+  },
+  {
+   "id": "p32",
+   "series": "s5",
+   "az": "ŞTAPİK DEKOR 20MM (E6)",
+   "en": "20MM DECOR GLAZING BEAD",
+   "code": "-----",
+   "kgPerM": 0.21,
+   "rubber": "r0",
+   "image": "images/profiles/p32.jpg"
+  },
+  {
+   "id": "p33",
+   "series": "s7",
+   "az": "ÇƏRÇİVƏ (B6)",
+   "en": "FRAME",
+   "code": "-----",
+   "kgPerM": 0.93,
+   "rubber": "r2",
+   "image": "images/profiles/p33.jpg"
+  },
+  {
+   "id": "p34",
+   "series": "s7",
+   "az": "ORTA BAĞLANTI (B6)",
+   "en": "MULLION",
+   "code": "-----",
+   "kgPerM": 1.07,
+   "rubber": "r2",
+   "image": "images/profiles/p34.jpg"
+  },
+  {
+   "id": "p35",
+   "series": "s7",
+   "az": "PƏNCƏRƏ QANAD (B6)",
+   "en": "WINDOW SASH",
+   "code": "-----",
+   "kgPerM": 1.07,
+   "rubber": "r2",
+   "image": "images/profiles/p35.jpg"
+  },
+  {
+   "id": "p36",
+   "series": "s7",
+   "az": "QAPI QANAD (B6)",
+   "en": "DOOR SASH",
+   "code": "-----",
+   "kgPerM": 1.31,
+   "rubber": "r2",
+   "image": "images/profiles/p36.jpg"
+  },
+  {
+   "id": "p37",
+   "series": "s6",
+   "az": "ÇƏRÇİVƏ (Pr6)",
+   "en": "FRAME",
+   "code": "-----",
+   "kgPerM": 0.95,
+   "rubber": "r1",
+   "image": "images/profiles/p37.jpg"
+  },
+  {
+   "id": "p38",
+   "series": "s6",
+   "az": "ORTA BAĞLANTI (Pr6)",
+   "en": "MULLION",
+   "code": "-----",
+   "kgPerM": 1.1,
+   "rubber": "r1",
+   "image": "images/profiles/p38.jpg"
+  },
+  {
+   "id": "p39",
+   "series": "s6",
+   "az": "PƏNCƏRƏ QANAD (Pr6)",
+   "en": "WINDOW SASH",
+   "code": "-----",
+   "kgPerM": 1.11,
+   "rubber": "r1",
+   "image": "images/profiles/p39.jpg"
+  },
+  {
+   "id": "p40",
+   "series": "s6",
+   "az": "QAPI QANAD (Pr6)",
+   "en": "DOOR SASH",
+   "code": "-----",
+   "kgPerM": 1.41,
+   "rubber": "r1",
+   "image": "images/profiles/p40.jpg"
+  },
+  {
+   "id": "p41",
+   "series": "s8",
+   "az": "ŞTULP 60 (YP)",
+   "en": "MOVABLE MULLION 60",
+   "code": "-----",
+   "kgPerM": 0.955,
+   "rubber": "r1",
+   "image": ""
+  },
+  {
+   "id": "p42",
+   "series": "s8",
+   "az": "ŞTULP 70 (YP)",
+   "en": "MOVABLE MULLION 70",
+   "code": "-----",
+   "kgPerM": 1.09,
+   "rubber": "r1",
+   "image": ""
+  },
+  {
+   "id": "p43",
+   "series": "s8",
+   "az": "ADAPTER 60 (YP)",
+   "en": "CORNER TURNING ADAPTER 60",
+   "code": "-----",
+   "kgPerM": null,
+   "rubber": "r1",
+   "image": ""
+  },
+  {
+   "id": "p44",
+   "series": "s8",
+   "az": "ADAPTER 70 (YP)",
+   "en": "CORNER TURNING ADAPTER 70",
+   "code": "-----",
+   "kgPerM": null,
+   "rubber": "r1",
+   "image": ""
+  },
+  {
+   "id": "p45",
+   "series": "s8",
+   "az": "BORU PROFİLİ (YP)",
+   "en": "PIPE PROFILE",
+   "code": "-----",
+   "kgPerM": 0.83,
+   "rubber": "r0",
+   "image": ""
+  },
+  {
+   "id": "p46",
+   "series": "s8",
+   "az": "İNCƏBAĞ 60 (YP)",
+   "en": "SLIM COUPLING PROFILE 60",
+   "code": "-----",
+   "kgPerM": 0.23,
+   "rubber": "r0",
+   "image": ""
+  },
+  {
+   "id": "p47",
+   "series": "s8",
+   "az": "İNCƏBAĞ 70 (YP)",
+   "en": "SLIM COUPLING PROFILE 70",
+   "code": "-----",
+   "kgPerM": 0.285,
+   "rubber": "r0",
+   "image": ""
+  },
+  {
+   "id": "p48",
+   "series": "s8",
+   "az": "GENİŞBAĞ 60 (YP)",
+   "en": "LARGE COUPLING PROFILE 60",
+   "code": "-----",
+   "kgPerM": null,
+   "rubber": "r0",
+   "image": ""
+  },
+  {
+   "id": "p49",
+   "series": "s8",
+   "az": "GENİŞBAĞ 70 (YP)",
+   "en": "LARGE COUPLING PROFILE 70",
+   "code": "-----",
+   "kgPerM": null,
+   "rubber": "r0",
+   "image": ""
+  },
+  {
+   "id": "p50",
+   "series": "s8",
+   "az": "QUTU 60*60 (YP)",
+   "en": "BOX 60*60",
+   "code": "-----",
+   "kgPerM": null,
+   "rubber": "r0",
+   "image": ""
+  },
+  {
+   "id": "p51",
+   "series": "s8",
+   "az": "QUTU DIRNAQLI (YP)",
+   "en": "CORNER BOX 60*60",
+   "code": "-----",
+   "kgPerM": null,
+   "rubber": "r0",
+   "image": ""
+  }
+ ],
+ "bodyColors": [
+  {
+   "az": "AĞ",
+   "en": "WHITE"
+  },
+  {
+   "az": "TÜND BOZ",
+   "en": "GRAY"
+  },
+  {
+   "az": "QƏHVƏYİ",
+   "en": "BROWN"
+  },
+  {
+   "az": "KARAMEL",
+   "en": "SİENNA BROWN"
+  }
+ ],
+ "laminations": [
+  {
+   "az": "YOXDUR",
+   "en": "NONE"
+  },
+  {
+   "az": "ALTUNMEŞƏ",
+   "en": "GOLDEN OAK"
+  },
+  {
+   "az": "KOYUMEŞƏ",
+   "en": "DARK OAK"
+  },
+  {
+   "az": "ANTRASİT QRİ",
+   "en": "ANTHRACITE GREY"
+  },
+  {
+   "az": "YENİ MAUN",
+   "en": "Black Cherry"
+  },
+  {
+   "az": "AÇIQ MEŞƏ",
+   "en": "Natural Oak"
+  },
+  {
+   "az": "NOSSPA",
+   "en": "NUSSBAUM"
+  },
+  {
+   "az": "Tünd Yaşıl",
+   "en": "DARK GREEN"
+  },
+  {
+   "az": "QARA QƏHVƏYİ",
+   "en": "BLACK BROWN"
+  },
+  {
+   "az": "TƏBİİ MEŞƏ",
+   "en": "RUSTIC OAK"
+  },
+  {
+   "az": "QƏHVƏRƏNGİ",
+   "en": "CHOCOLATE BROWN"
+  },
+  {
+   "az": "TÜND GÖY",
+   "en": "STEEL BLUE"
+  },
+  {
+   "az": "AÇIQ GÖY",
+   "en": "BRILIANT BLUE"
+  },
+  {
+   "az": "AĞ",
+   "en": "WHITE"
+  }
+ ],
+ "rubbers": [
+  {
+   "id": "r0",
+   "az": "YOXDUR",
+   "en": "NONE"
+  },
+  {
+   "id": "r1",
+   "az": "TPE 3 CO-EX QARA",
+   "en": "TPE 3 CO-EX BLACK"
+  },
+  {
+   "id": "r2",
+   "az": "TPE 2 CO-EX QARA",
+   "en": "TPE 2 CO-EX BLACK"
+  }
+ ],
+ "shifts": [
+  "A",
+  "B",
+  "C",
+  "D"
+ ],
+ "captions": {
+  "series": [
+   "SERİYA ADI",
+   "SERİES NAME"
+  ],
+  "profile": [
+   "PROFİL",
+   "PROFILE"
+  ],
+  "code": [
+   "KOD",
+   "CODE"
+  ],
+  "rubber": [
+   "REZİN NÖVÜ VƏ RƏNGİ",
+   "RUBBER TYUPE & COLOR"
+  ],
+  "body": [
+   "GÖVDƏ RƏNGİ",
+   "BODY COLOUR"
+  ],
+  "lamination": [
+   "ÜZLƏMƏ RƏNGİ",
+   "LAMİNATİON COLOR"
+  ],
+  "outside": [
+   "ÇÖL",
+   "OUTSİDE"
+  ],
+  "inside": [
+   "İÇ",
+   "İNSİDE"
+  ],
+  "length": [
+   "UZUNLUQ",
+   "LENGTH"
+  ],
+  "total": [
+   "ÜMUMİ UZUNLUQ",
+   "TOTAL LENGTH"
+  ],
+  "weight": [
+   "BRÜT ÇƏKİ 5%",
+   "QUANTİTY"
+  ],
+  "date": [
+   "QABLAŞDIRILMA TARİXİ",
+   "PACKİNG DATE"
+  ],
+  "shift": [
+   "NÖVBƏ",
+   "TURN"
+  ]
+ },
+ "label": {
+  "width": 100,
+  "height": 76,
+  "highlight": true,
+  "highlightColor": "#f8cbad",
+  "weightUnit": "kq"
+ }
+}

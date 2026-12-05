@@ -1,0 +1,65 @@
+/* VOICE: factory-floor tool, calm and exact; IDEA: the packing-line label station;
+   PICTURE: the live 100x76 mm label itself; COLOUR: graphite ink, white paper, label peach accent;
+   TYPE: system sans for UI, Calibri/Carlito for the label (as in Excel); LAYOUT: controls left, label right, stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#eef0f1,#15181a);--panel:light-dark(#fff,#1f2427);--ink:light-dark(#16191c,#e9ecee);
+  --mute:light-dark(#5d666d,#9aa4ab);--line:light-dark(#d5dbe0,#353c41);--accent:#e8743b;--accent-ink:#fff;--peach:#f8cbad;--bad:#c8321e;--ok:#1d7f4e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+a{color:inherit}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:12px max(3vw,16px);background:#16191c;color:#fff}
+.top img{height:30px;filter:invert(1)}
+.top h1{font-size:18px;margin:0;font-weight:650;letter-spacing:.01em}
+.top .sp{flex:1}
+.top a,.top button.link{color:#fff;opacity:.85;text-decoration:none;font-size:15px;background:none;border:0;cursor:pointer;padding:8px 4px}
+.top a:hover{opacity:1;text-decoration:underline}
+label.f{display:block;font-size:14px;font-weight:600;color:var(--mute);margin:0 0 4px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:100%;min-height:44px}
+input[type=checkbox]{width:20px;min-height:20px;height:20px;accent-color:var(--accent)}
+input:focus-visible,select:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 16px;font-weight:600}
+button:hover{border-color:var(--mute)}
+button.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button.pri:hover{filter:brightness(1.07)}
+button.danger{color:var(--bad)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.msg{border-radius:8px;padding:10px 14px;font-size:15px;margin:10px 0}
+.msg.err{background:light-dark(#fde8e4,#3a1d18);color:light-dark(#8a1f10,#ffb4a6)}
+.msg.warn{background:light-dark(#fff3d6,#3a3016);color:light-dark(#6b4c00,#ffd98a)}
+.msg.ok{background:light-dark(#e0f4e9,#173226);color:light-dark(#145a37,#9fe3bd)}
+.hidden{display:none!important}
+.muted{color:var(--mute);font-size:14px}
+
+/* ---------- Label (shared by preview and print) ---------- */
+.label{background:#fff;color:#000;font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif;font-weight:700;display:grid;grid-template-rows:71.5% 28.5%;overflow:hidden;
+  border:.25mm solid #000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.lgrid{display:grid;grid-template-columns:29fr repeat(6,11.83fr);grid-template-rows:repeat(14,1fr)}
+.lc{display:flex;align-items:center;justify-content:center;text-align:center;border-right:.2mm solid #000;border-bottom:.2mm solid #000;overflow:hidden;padding:0 .4mm;line-height:1.05}
+.lc .fit{white-space:nowrap}
+.lc.hl{background:var(--hl)}
+.lc.cap{font-weight:700}
+.lgrid>.lc:nth-child(n){border-left:0}
+.lfoot{display:grid;grid-template-columns:43fr 23.66fr 35.49fr;align-items:stretch;padding:.8mm 1mm}
+.lfoot img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.fimg{display:flex;align-items:center;justify-content:center;overflow:hidden}
+.fimg img{height:100%;width:100%}
+.flogo{display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;overflow:hidden;gap:.4mm}
+.flogo img{height:100%;max-height:13mm}
+.flogo .fit,.fcontact .fit{white-space:nowrap;display:block}
+.fqr{display:grid;grid-template-rows:1fr auto;justify-items:center;overflow:hidden;gap:.4mm}
+.fqr img{height:100%;max-height:13.5mm;image-rendering:pixelated}
+.fcontact{display:flex;flex-direction:column;align-items:center;font-weight:400;line-height:1.1;width:100%}
+
+/* ---------- Print: only the labels, one per page ---------- */
+#printArea{display:none}
+@media print{
+  body{background:#fff}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block}
+  #printArea .label{break-after:page;page-break-after:always}
+  #printArea .label:last-child{break-after:auto;page-break-after:auto}
+}
+
+/* Tables become stacked cards on phones */
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.stack td.act{padding-inline-start:0}}
