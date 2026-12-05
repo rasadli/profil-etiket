@@ -424,8 +424,8 @@
     const root = D.root;
     const cv = $('#dzCanvas');
     cv.addEventListener('mousedown', (e) => {
-      if (e.button !== 0) return; e.preventDefault(); cv.focus();
-      const p = hit(e); selectTo(p, e.shiftKey);
+      if (e.button !== 0) return; e.preventDefault();
+      const p = hit(e); cv.focus({ preventScroll: true }); selectTo(p, e.shiftKey);
       D.drag = { kind: 'sel' };
     });
     $('#dzCh').addEventListener('mousedown', (e) => onHeader(e, 'col'));

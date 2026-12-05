@@ -305,7 +305,19 @@ def t_small(browser, url, gh):
     c2.close()
 
 
-TESTS = [("designer", t_designer), ("series", t_series_template), ("reset", t_reset), ("small", t_small)]
+@check("designer: clicking a partly hidden canvas selects the clicked cell (no scroll jump)")
+def t_click_scroll(browser, url, gh):
+    ctx, page, errors = admin_login(browser, url, gh, viewport=(1500, 800))
+    open_designer(page)
+    x, y = slot(page, 12, 0)
+    assert y < 790 and page.locator("#dzCanvas").bounding_box()["y"] + page.locator("#dzCanvas").bounding_box()["height"] > 800, y
+    page.mouse.click(x, y)
+    assert page.text_content(".dz-ref") == "A13", page.text_content(".dz-ref")
+    assert not errors, errors
+    ctx.close()
+
+
+TESTS = [("designer", t_designer), ("clickscroll", t_click_scroll), ("series", t_series_template), ("reset", t_reset), ("small", t_small)]
 
 if __name__ == "__main__":
     main()
