@@ -8,6 +8,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Etiket — Admin</title>
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/designer.css">
 <style>
 .main{max-width:1240px;margin:0 auto;padding:20px max(3vw,16px) 60px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
@@ -63,7 +64,7 @@ dialog::backdrop{background:#0008}
   <button class="link hidden" id="logout" type="button">Çıxış</button>
 </header>
 
-<main class="main">
+<main class="main" id="main">
   <!-- Login -->
   <form class="card login" id="loginForm" autocomplete="off">
     <h2>Daxil olun</h2>
@@ -109,6 +110,7 @@ dialog::backdrop{background:#0008}
       <button role="tab" data-t="rubbers">Rezin növləri</button>
       <button role="tab" data-t="shifts">Növbələr</button>
       <button role="tab" data-t="company">Şirkət və etiket</button>
+      <button role="tab" data-t="design">Etiket dizaynı</button>
     </nav>
     <div id="view"></div>
   </section>
@@ -140,7 +142,9 @@ dialog::backdrop{background:#0008}
 <div id="busy" class="overlay hidden"><div id="busyTxt">Yayımlanır…</div></div>
 <script src="vendor/qrcode.js"></script>
 <script src="js/common.js"></script>
+<script src="js/layout.js"></script>
 <script src="js/github.js"></script>
+<script src="js/designer.js"></script>
 <script src="js/admin.js"></script>
 </body>
 </html>

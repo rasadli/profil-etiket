@@ -1,0 +1,323 @@
+"""End-to-end tests. Run: python tests/e2e.py  (needs playwright, pillow, pypdf)."""
+import io, json, os, sys, traceback
+from pypdf import PdfReader
+from playwright.sync_api import sync_playwright
+from harness import ROOT, server, operator_page, set_operator, attach, MockGitHub, FIXED_TIME
+
+MM = 72 / 25.4
+RESULTS = []
+
+
+def check(name):
+    def deco(fn):
+        def run(*a, **k):
+            try:
+                fn(*a, **k); RESULTS.append((name, True, "")); print("PASS", name)
+            except Exception as e:  # noqa
+                RESULTS.append((name, False, repr(e))); print("FAIL", name); traceback.print_exc()
+        return run
+    return deco
+
+
+def print_pdf(page, copies):
+    page.evaluate("window.print = () => {}")
+    page.fill("#copies", str(copies))
+    page.click("#printBtn")
+    page.wait_for_function(f"document.querySelectorAll('#printArea .label').length === {copies}")
+    page.print_bg = page.evaluate("getComputedStyle(document.querySelector('#printArea .lc[style*=background]')).backgroundColor")
+    pdf = page.pdf(prefer_css_page_size=True, print_background=True)
+    return PdfReader(io.BytesIO(pdf))
+
+
+@check("print PDF: 100x76 mm, one label per page")
+def t_print(browser, url, gh=None, size=(100, 76), copies=3):
+    ctx, page, errors = operator_page(browser, url, gh, scale=1)
+    set_operator(page, "LEYSAN", "QAPI QANAD (E7L)")
+    r = print_pdf(page, copies)
+    assert len(r.pages) == copies, f"{len(r.pages)} pages"
+    for p in r.pages:
+        w, h = float(p.mediabox.width) / MM, float(p.mediabox.height) / MM
+        assert abs(w - size[0]) < 0.3 and abs(h - size[1]) < 0.3, (w, h)
+    # the background colour of highlighted cells must be printed
+    hl = page.print_bg
+    assert hl not in ("rgba(0, 0, 0, 0)", "transparent"), hl
+    assert not errors, errors
+    ctx.close()
+
+
+def main():
+    data_text = open(os.path.join(ROOT, "data", "data.json"), encoding="utf-8").read()
+    with server() as url, sync_playwright() as pw:
+        b = pw.chromium.launch()
+        t_print(b, url)
+        for name, fn in TESTS:
+            fn(b, url, MockGitHub(data_text))
+        b.close()
+    bad = [r for r in RESULTS if not r[1]]
+    print(f"\n{len(RESULTS) - len(bad)}/{len(RESULTS)} passed")
+    for r in bad:
+        print("  FAILED:", r[0], r[2])
+    sys.exit(1 if bad else 0)
+
+
+def admin_login(browser, url, gh, viewport=(1500, 1000)):
+    ctx = browser.new_context(viewport={"width": viewport[0], "height": viewport[1]})
+    page = ctx.new_page()
+    page.clock.set_fixed_time(FIXED_TIME)
+    errors = attach(page, gh)
+    page.on("dialog", lambda d: d.accept())
+    page.goto(url + "/admin.html")
+    page.fill("#gOwner", "o"); page.fill("#gRepo", "r"); page.fill("#gToken", "github_pat_test")
+    page.click("#loginForm button[type=submit]")
+    page.wait_for_selector("#app:not(.hidden)")
+    return ctx, page, errors
+
+
+def open_designer(page):
+    page.click("#tabs button[data-t=design]")
+    page.wait_for_selector("#dzCanvas .label")
+
+
+def slot(page, r, c):
+    """Viewport coordinates of the centre of grid slot (row r, column c)."""
+    return page.evaluate("""([r, c]) => {
+      const ch = document.querySelector(`#dzCh [data-col="${c}"]`), rh = document.querySelector(`#dzRh [data-row="${r}"]`);
+      const a = ch.getBoundingClientRect(), b = rh.getBoundingClientRect();
+      return [a.left + a.width / 2, b.top + b.height / 2];
+    }""", [r, c])
+
+
+def click_slot(page, r, c, shift=False):
+    x, y = slot(page, r, c)
+    if shift: page.keyboard.down("Shift")
+    page.mouse.click(x, y)
+    if shift: page.keyboard.up("Shift")
+
+
+def tpl(page):
+    return page.evaluate("(() => { const d = Designer._state.ctx.data(), id = Designer._state.tplId; return d.layout.templates.find(t => t.id === id); })()")
+
+
+def lab_text(page):
+    return page.inner_text("#dzLab")
+
+
+def publish(page):
+    page.click("#publishBtn")
+    page.locator("#appMsg.ok", has_text="Yayımlandı").wait_for(timeout=15000)
+
+
+@check("designer: resize, merge, style, content, format, undo/redo, insert/delete, publish, reload, operator page")
+def t_designer(browser, url, gh):
+    ctx, page, errors = admin_login(browser, url, gh)
+    assert page.text_content("#status") == "Dəyişiklik yoxdur", "migration must not count as a change"
+    open_designer(page)
+    t0 = tpl(page)
+    assert len(t0["cols"]) == 8 and len(t0["rows"]) == 17, (len(t0["cols"]), len(t0["rows"]))
+
+    # 1. resize column A by dragging its border in the column header
+    sep = page.locator('#dzCh [data-colsep="0"]').bounding_box()
+    x, y = sep["x"] + sep["width"] / 2, sep["y"] + sep["height"] / 2
+    page.mouse.move(x, y); page.mouse.down(); page.mouse.move(x + 40, y, steps=5); page.mouse.up()
+    t1 = tpl(page)
+    assert t1["cols"][0] > t0["cols"][0] + 3, (t0["cols"][0], t1["cols"][0])
+    assert abs(sum(t1["cols"]) - sum(t0["cols"])) < 0.01, "label width must stay the same"
+    gtc = page.evaluate("document.querySelector('#dzLab .lbox').style.gridTemplateColumns")
+    assert str(t1["cols"][0]) in gtc, gtc
+    assert page.text_content("#status") != "Dəyişiklik yoxdur"
+
+    # exact size by number
+    click_slot(page, 0, 0)
+    page.fill("#dzColW", "30")
+    t1 = tpl(page)
+    assert abs(t1["cols"][0] - 30) < 0.01, t1["cols"][0]
+
+    # 2. merge A1:A2 (SERİYA ADI + SERİES NAME)
+    click_slot(page, 0, 0); click_slot(page, 1, 0, shift=True)
+    assert page.text_content(".dz-ref") == "A1:A2"
+    page.click('[data-dz="merge"]')
+    t2 = tpl(page)
+    a1 = [c for c in t2["cells"] if c["r"] == 0 and c["c"] == 0][0]
+    assert a1.get("rs") == 2 and not [c for c in t2["cells"] if c["r"] == 1 and c["c"] == 0]
+    assert "SERİES NAME" not in lab_text(page)
+    page.click('[data-dz="unmerge"]')
+    assert "rs" not in [c for c in tpl(page)["cells"] if c["r"] == 0 and c["c"] == 0][0]
+    page.keyboard.press("Control+z")  # undo the unmerge -> merged again
+    assert [c for c in tpl(page)["cells"] if c["r"] == 0 and c["c"] == 0][0].get("rs") == 2
+
+    # 3. style on the series value cell (B1:D2)
+    click_slot(page, 0, 2)
+    assert page.text_content(".dz-ref") == "B1:D2"
+    page.fill("#dzFs", "5")
+    page.click('[data-tg="i"]')
+    page.locator("#dzColor").evaluate("(e) => { e.value = '#c8321e'; e.dispatchEvent(new Event('input', {bubbles: true})); }")
+    page.click('[data-ha="left"]')
+    st = page.evaluate("""(() => { const s = [...document.querySelectorAll('#dzLab .fit')].find(e => e.textContent === 'LEYSAN'); return [s.style.fontStyle, s.style.color, s.parentElement.style.justifyContent, s.dataset.fs]; })()""")
+    assert st == ["italic", "rgb(200, 50, 30)", "flex-start", "5"], st
+
+    # 4. content: KOD caption (A3) -> fixed text
+    click_slot(page, 2, 0)
+    page.select_option("#dzType", "text")
+    page.fill("#dzText", "TEST XANA")
+    assert "TEST XANA" in lab_text(page)
+
+    # 5. format of the length value
+    cell = [c for c in tpl(page)["cells"] if c.get("content", {}).get("field") == "length"][0]
+    click_slot(page, cell["r"], cell["c"])
+    page.fill("#dzFmt", '0.00 "metr"')
+    assert "6.00 metr" in lab_text(page)
+
+    # 6. undo / redo of the format change (canvas focused)
+    page.wait_for_timeout(1300)
+    page.locator("#dzCanvas").focus()
+    page.keyboard.press("Control+z")
+    assert "6.00 metr" not in lab_text(page) and "6.0m" in lab_text(page)
+    page.keyboard.press("Control+y")
+    assert "6.00 metr" in lab_text(page)
+
+    # 7. insert a row (splits the selected row) and delete it again
+    n = len(tpl(page)["rows"])
+    click_slot(page, 16, 0)
+    page.click('[data-dz="row-below"]')
+    assert len(tpl(page)["rows"]) == n + 1
+    click_slot(page, 17, 0)
+    page.click('[data-dz="row-del"]')
+    assert len(tpl(page)["rows"]) == n
+    # insert/delete column keeps cells consistent
+    click_slot(page, 0, 7)
+    page.click('[data-dz="col-right"]'); assert len(tpl(page)["cols"]) == 9
+    page.click('#dzCh [data-col="8"]')            # the new, empty column
+    page.click('[data-dz="col-del"]'); assert len(tpl(page)["cols"]) == 8
+
+    # 8. copy / paste format: B1 format onto the shift value cell
+    click_slot(page, 0, 2); page.click('[data-dz="fmt-copy"]')
+    sh = [c for c in tpl(page)["cells"] if c.get("content", {}).get("field") == "shift"][0]
+    click_slot(page, sh["r"], sh["c"]); page.click('[data-dz="fmt-paste"]')
+    sh = [c for c in tpl(page)["cells"] if c.get("content", {}).get("field") == "shift"][0]
+    assert sh["style"].get("i") is True and sh["style"].get("fs") == 5, sh
+
+    # 9. border preset "none"
+    click_slot(page, 2, 0); page.click('[data-dz="bd-none"]')
+    a3 = [c for c in tpl(page)["cells"] if c["r"] == 2 and c["c"] == 0][0]
+    assert a3["style"]["bd"] == {"t": 0, "r": 0, "b": 0, "l": 0}, a3
+
+    # 10. uploaded picture in a cell (PNG re-encoded through canvas)
+    click_slot(page, 3, 0)
+    with page.expect_file_chooser() as fc:
+        page.select_option("#dzType", "image:custom")
+    fc.value.set_files(os.path.join(ROOT, "images", "logo.png"))
+    page.wait_for_selector("#dzLab img[src^='blob:']")
+    path = [c for c in tpl(page)["cells"] if c["r"] == 3 and c["c"] == 0][0]["content"]["path"]
+    assert path.startswith("images/layout/") and path.endswith(".png"), path
+
+    # 11. publish (one commit) and check what was written
+    publish(page)
+    assert len(gh.commits) == 1, len(gh.commits)
+    commit = gh.commits[0]
+    assert path in commit["files"], list(commit["files"])
+    assert commit["files"][path][:8] == b"\x89PNG\r\n\x1a\n"
+    d = gh.data()
+    t = next(x for x in d["layout"]["templates"] if x["id"] == d["layout"]["default"])
+    assert any(c.get("content", {}).get("text") == "TEST XANA" for c in t["cells"])
+    assert "label" not in d
+
+    # 12. reload: auto-login from sessionStorage, the designer shows the published layout
+    page.reload(); page.wait_for_selector("#app:not(.hidden)")
+    assert page.text_content("#status") == "Dəyişiklik yoxdur"
+    open_designer(page)
+    assert "TEST XANA" in lab_text(page) and "6.00 metr" in lab_text(page)
+    assert abs(tpl(page)["cols"][0] - 30) < 0.01
+    assert not errors, errors
+    ctx.close()
+
+    # 13. the operator page renders the published layout
+    octx, op, oerr = operator_page(browser, url, gh, scale=1)
+    set_operator(op, "LEYSAN", "QAPI QANAD (E7L)")
+    txt = op.inner_text("#pv")
+    assert "TEST XANA" in txt and "6.00 metr" in txt, txt
+    assert op.locator("#pv img[src^='images/layout/']").count() == 1
+    r = print_pdf(op, 2)
+    assert len(r.pages) == 2
+    assert not oerr, oerr
+    octx.close()
+
+
+@check("designer: second template for one series (80x50), print size follows it")
+def t_series_template(browser, url, gh):
+    ctx, page, errors = admin_login(browser, url, gh)
+    open_designer(page)
+    page.click('[data-dz="tpl-dup"]')
+    page.click(".dz-sec:last-child summary")
+    page.fill("#dzName", "Kiçik 80×50")
+    page.fill("#dzW", "80"); page.fill("#dzH", "50")
+    t = tpl(page)
+    assert t["width"] == 80 and t["height"] == 50 and t["name"] == "Kiçik 80×50", (t["width"], t["height"], t["name"])
+    w = page.evaluate("document.querySelector('#dzLab .label').style.width")
+    assert w == "80mm", w
+    tid = t["id"]
+    page.click("#tabs button[data-t=series]")
+    page.locator("select[data-bind='series.1.layout']").select_option(tid)  # s2 = LEYSAN
+    publish(page)
+    d = gh.data()
+    assert d["series"][1]["layout"] == tid and len(d["layout"]["templates"]) == 2
+    assert not errors, errors
+    ctx.close()
+    octx, op, oerr = operator_page(browser, url, gh, scale=1)
+    set_operator(op, "LEYSAN", "ÇƏRÇİVƏ (E7L)")
+    r = print_pdf(op, 1)
+    p = r.pages[0]
+    assert abs(float(p.mediabox.width) / MM - 80) < 0.3 and abs(float(p.mediabox.height) / MM - 50) < 0.3
+    set_operator(op, "MAXİMUS", "ÇƏRÇİVƏ (P7)")
+    r = print_pdf(op, 1)
+    p = r.pages[0]
+    assert abs(float(p.mediabox.width) / MM - 100) < 0.3, "other series keep the default template"
+    assert not oerr, oerr
+    octx.close()
+
+
+@check("reset to default layout reproduces the original label")
+def t_reset(browser, url, gh):
+    ctx, page, errors = admin_login(browser, url, gh)
+    open_designer(page)
+    orig = tpl(page)
+    click_slot(page, 0, 0)
+    page.fill("#dzColW", "40")
+    page.click('[data-dz="tpl-reset"]')
+    assert tpl(page) == orig
+    page.click('[data-dz="undo"]')
+    assert abs(tpl(page)["cols"][0] - 40) < 0.01
+    assert not errors, errors
+    ctx.close()
+
+
+@check("small screens: designer shows a message; operator page fits a phone")
+def t_small(browser, url, gh):
+    ctx, page, errors = admin_login(browser, url, gh, viewport=(800, 900))
+    page.click("#tabs button[data-t=design]")
+    assert page.locator(".dz-small").is_visible() and not page.locator(".dz").is_visible()
+    ctx.close()
+    c2 = browser.new_context(viewport={"width": 375, "height": 812}, is_mobile=True, has_touch=True)
+    p2 = c2.new_page(); e2 = attach(p2, gh)
+    p2.goto(url + "/index.html"); p2.wait_for_selector("#pv .label")
+    over = p2.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+    assert over <= 0, f"horizontal overflow {over}px"
+    assert not e2 and not errors, (e2, errors)
+    c2.close()
+
+
+@check("designer: clicking a partly hidden canvas selects the clicked cell (no scroll jump)")
+def t_click_scroll(browser, url, gh):
+    ctx, page, errors = admin_login(browser, url, gh, viewport=(1500, 800))
+    open_designer(page)
+    x, y = slot(page, 12, 0)
+    assert y < 790 and page.locator("#dzCanvas").bounding_box()["y"] + page.locator("#dzCanvas").bounding_box()["height"] > 800, y
+    page.mouse.click(x, y)
+    assert page.text_content(".dz-ref") == "A13", page.text_content(".dz-ref")
+    assert not errors, errors
+    ctx.close()
+
+
+TESTS = [("designer", t_designer), ("clickscroll", t_click_scroll), ("series", t_series_template), ("reset", t_reset), ("small", t_small)]
+
+if __name__ == "__main__":
+    main()

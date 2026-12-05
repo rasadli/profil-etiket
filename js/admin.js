@@ -24,11 +24,12 @@
   function refImages(d) {
     const s = new Set(d.profiles.map((p) => p.image).filter(Boolean));
     if (d.company?.logo) s.add(d.company.logo); if (d.company?.qr) s.add(d.company.qr);
+    for (const t of d.layout?.templates || []) for (const c of t.cells || []) if (c.content?.type === 'image' && c.content.src === 'custom' && c.content.path) s.add(c.content.path);
     return s;
   }
-  function setLoaded(d, text) {
-    S.data = d; S.origStr = text ?? JSON.stringify(d); S.origImages = refImages(d);
-    if (text) S.origStr = JSON.stringify(JSON.parse(text));
+  function setLoaded(d) {
+    E.ensureLayout(d); // older data.json without a layout gets the default template (not counted as a change)
+    S.data = d; S.origStr = JSON.stringify(d); S.origImages = refImages(d);
   }
   function getPath(o, path) { return path.split('.').reduce((a, k) => (a == null ? a : a[k]), o); }
   function setPath(o, path, val) {
@@ -49,6 +50,16 @@
       if (p.kgPerM != null && !(Number(p.kgPerM) >= 0)) return `“${p.az}” profilinin çəkisi yanlışdır.`;
     }
     if (d.series.some((s) => !String(s.name || '').trim())) return 'Adı boş olan seriya var.';
+    const L = d.layout;
+    if (!L || !Array.isArray(L.templates) || !L.templates.length) return 'Etiket şablonu yoxdur.';
+    for (const t of L.templates) {
+      const nm = `“${t.name || t.id}” şablonu`;
+      if (!t.id || !Array.isArray(t.rows) || !Array.isArray(t.cols) || !t.rows.length || !t.cols.length || !Array.isArray(t.cells)) return nm + ' zədələnib.';
+      if ([...t.rows, ...t.cols].some((x) => !(Number(x) > 0))) return nm + ': sətir/sütun ölçüsü yanlışdır.';
+      if (!(t.width >= 10 && t.height >= 10)) return nm + ': etiket ölçüsü yanlışdır.';
+      for (const c of t.cells) if (!(c.r >= 0 && c.c >= 0 && c.r + (c.rs || 1) <= t.rows.length && c.c + (c.cs || 1) <= t.cols.length)) return nm + ': xana şəbəkədən kənara çıxır.';
+    }
+    if (new Set(L.templates.map((t) => t.id)).size !== L.templates.length) return 'Eyni ID-li iki şablon var.';
     return '';
   }
 
@@ -89,10 +100,18 @@
     else if (S.tab === 'series') v.innerHTML = viewSeries();
     else if (S.tab === 'shifts') v.innerHTML = viewShifts();
     else if (S.tab === 'company') { v.innerHTML = viewCompany(); companyPreview(); }
+    else if (S.tab === 'design') Designer.mount(v, designerCtx);
     else v.innerHTML = viewPairs(S.tab);
+    $('main').classList.toggle('wide', S.tab === 'design');
     v.querySelectorAll('table.stack').forEach((t) => { const h = [...t.rows[0].cells].map((c) => c.textContent); [...t.tBodies[0].rows].forEach((r) => [...r.cells].forEach((c, i) => { c.dataset.l = h[i] || ''; })); });
     status();
   }
+
+  /* ---------- Label designer (js/designer.js) ---------- */
+  const designerCtx = {
+    data: () => S.data, changed: () => status(), imgSrc, addPending, processImage, pickFile,
+    msg: (t, k) => appMsg(t, k), captionNames: CAPTIONS,
+  };
 
   /* ---------- Profiles ---------- */
   function viewProfiles() {
@@ -151,9 +170,11 @@
   /* ---------- Series ---------- */
   function viewSeries() {
     const d = S.data;
-    return `<p class="muted">Seriya adı etiketin “Seriya adı” xanasına yazılır. Profilləri olan seriya silinə bilməz — əvvəl profilləri başqa seriyaya keçirin və ya silin.</p>
-    <div class="card" style="padding:6px 10px"><table class="list"><thead><tr><th>Seriya adı</th><th style="text-align:right">Profil sayı</th><th></th></tr></thead><tbody>
-    ${d.series.map((s, i) => { const n = d.profiles.filter((p) => p.series === s.id).length; return `<tr><td><input data-bind="series.${i}.name" value="${esc(s.name)}" aria-label="Seriya adı"></td><td class="num">${n}</td>
+    const T = d.layout.templates, defName = (T.find((t) => t.id === d.layout.default) || T[0] || {}).name || '';
+    const tplSel = (s, i) => `<select data-bind="series.${i}.layout" aria-label="Etiket şablonu"><option value="">Əsas şablon (${esc(defName)})</option>${T.map((t) => `<option value="${esc(t.id)}"${t.id === s.layout ? ' selected' : ''}>${esc(t.name)}</option>`).join('')}</select>`;
+    return `<p class="muted">Seriya adı etiketin “Seriya adı” xanasına yazılır. Profilləri olan seriya silinə bilməz — əvvəl profilləri başqa seriyaya keçirin və ya silin. Hər seriya üçün ayrıca etiket şablonu seçmək olar (şablonlar “Etiket dizaynı” bölməsindədir).</p>
+    <div class="card" style="padding:6px 10px"><table class="list"><thead><tr><th>Seriya adı</th><th>Etiket şablonu</th><th style="text-align:right">Profil sayı</th><th></th></tr></thead><tbody>
+    ${d.series.map((s, i) => { const n = d.profiles.filter((p) => p.series === s.id).length; return `<tr><td><input data-bind="series.${i}.name" value="${esc(s.name)}" aria-label="Seriya adı"></td><td>${tplSel(s, i)}</td><td class="num">${n}</td>
       <td class="act">${moveBtns('series', i, d.series.length)} <button type="button" class="danger" data-act="del" data-list="series" data-i="${i}" ${n || d.series.length < 2 ? 'disabled title="Bu seriyada profil var"' : ''}>Sil</button></td></tr>`; }).join('')}
     </tbody></table></div><button type="button" class="add" data-act="add" data-list="series">+ Yeni seriya</button>`;
   }
@@ -176,7 +197,7 @@
 
   /* ---------- Company & label ---------- */
   function viewCompany() {
-    const d = S.data, c = d.company, L = d.label || {};
+    const d = S.data, c = d.company;
     const inp = (path, label, type = 'text', extra = '') => `<div><label class="f" for="c_${path}">${esc(label)}</label><input id="c_${path}" data-bind="${path}" type="${type}" value="${esc(getPath(d, path) ?? '')}" ${extra}></div>`;
     return `<div class="sec">
       <div class="card sec"><h3>Alt hissə</h3><div class="grid2">${inp('company.phone', 'Telefon')}${inp('company.website', 'Sayt (etiketdə)')}</div>${inp('company.madeIn', 'Loqo altındakı yazı')}</div>
@@ -185,11 +206,9 @@
         <div class="card"><span class="f">QR kod</span>${imgSrc(c.qr) ? `<img src="${esc(imgSrc(c.qr))}" alt="QR">` : '<p class="muted">QR yoxdur</p>'}
           ${inp('company.qrText', 'QR-in ünvanı (mətn)')}<div class="tools" style="margin:10px 0 0"><button type="button" data-act="genQr">Bu ünvandan QR yarat</button><button type="button" data-act="upQr">Şəkil yüklə</button></div></div>
       </div>
-      <div class="card sec"><h3>Etiket ayarları</h3><div class="grid2">
-        ${inp('defaults.length', 'Standart uzunluq (m)', 'number', 'step="0.1" min="0"')}${inp('defaults.pieces', 'Bağlamada standart ədəd', 'number', 'step="1" min="1"')}
-        ${inp('label.width', 'Etiket eni (mm)', 'number', 'step="1" min="20"')}${inp('label.height', 'Etiket hündürlüyü (mm)', 'number', 'step="1" min="20"')}
-        ${inp('label.weightUnit', 'Çəki vahidi')}<div><label class="f" for="c_hlc">Vurğulanan xanaların rəngi</label><input id="c_hlc" type="color" data-bind="label.highlightColor" value="${esc(L.highlightColor || '#f8cbad')}"></div></div>
-        <label class="chk"><input type="checkbox" data-bind="label.highlight" ${L.highlight === false ? '' : 'checked'}> Vurğulanan xanaları rəngli çap et</label></div>
+      <div class="card sec"><h3>Standart dəyərlər</h3><div class="grid2">
+        ${inp('defaults.length', 'Standart uzunluq (m)', 'number', 'step="0.1" min="0"')}${inp('defaults.pieces', 'Bağlamada standart ədəd', 'number', 'step="1" min="1"')}</div>
+        <p class="muted" style="margin:0">Etiketin ölçüsü, vurğu rəngi, xanaları və formatları (məs. çəki vahidi) “Etiket dizaynı” bölməsində dəyişdirilir.</p></div>
       <div class="card"><h3>Etiket mətnləri</h3><table class="list stack"><thead><tr><th>Xana</th><th>Azərbaycanca</th><th>İngiliscə</th></tr></thead><tbody>
         ${Object.entries(CAPTIONS).map(([k, n]) => `<tr><td>${esc(n)}</td><td><input data-bind="captions.${k}.0" value="${esc(d.captions[k]?.[0] ?? '')}" aria-label="${esc(n)} AZ"></td><td><input data-bind="captions.${k}.1" value="${esc(d.captions[k]?.[1] ?? '')}" aria-label="${esc(n)} EN"></td></tr>`).join('')}
       </tbody></table></div>
@@ -284,14 +303,14 @@
   $('importFile').addEventListener('change', async (e) => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
     try {
-      const d = JSON.parse(await f.text()); const err = validate(d); if (err) throw new Error(err);
+      const d = E.ensureLayout(JSON.parse(await f.text())); const err = validate(d); if (err) throw new Error(err);
       if (!confirm('Cari məlumatlar idxal edilən faylla əvəz olunsun? (Yayımlayana qədər sayt dəyişməyəcək)')) return;
-      S.data = d; render(); appMsg('Fayl idxal olundu. Yoxlayıb “Yayımla” düyməsini basın.', 'ok');
+      S.data = d; Designer.reset(); render(); appMsg('Fayl idxal olundu. Yoxlayıb “Yayımla” düyməsini basın.', 'ok');
     } catch (err) { appMsg('İdxal alınmadı: ' + err.message); }
   });
   $('discardBtn').addEventListener('click', () => {
     if (!confirm('Bütün yayımlanmamış dəyişikliklər silinsin?')) return;
-    S.data = JSON.parse(S.origStr); render(); appMsg('Dəyişikliklər ləğv olundu.', 'ok');
+    S.data = JSON.parse(S.origStr); Designer.reset(); render(); appMsg('Dəyişikliklər ləğv olundu.', 'ok');
   });
   $('publishBtn').addEventListener('click', publish);
 
@@ -341,7 +360,7 @@
     const head = await gh.head();
     const f = await gh.readText('data/data.json', head);
     const d = JSON.parse(f.text);
-    S.gh = gh; S.head = head; S.dataSha = f.sha; setLoaded(d, f.text);
+    S.gh = gh; S.head = head; S.dataSha = f.sha; setLoaded(d);
     const store = { owner: c.owner, repo: c.repo, branch: c.branch, token: c.token };
     try {
       sessionStorage.setItem(CRED, JSON.stringify(store));
