@@ -73,7 +73,7 @@ The label's layout is stored in `data/data.json` under `layout`, not in the code
   - Padding on each side in mm.
   - Borders on each side, with width, style and colour.
   - **Hamısı / Xarici / Heç biri** (all / outside / none) for the whole selection.
-- **Şablon və etiket ölçüsü** (template and label size): template name, label width and height, page margins, outer frame, and the highlight colour. If you change the label size, all columns and rows are scaled.
+- **Şablon və etiket ölçüsü** (template and label size): template name, label width and height (locked to the 100×76 mm roll; **Ölçünü dəyiş…** unlocks them after a warning), page margins, outer frame, and the highlight colour. If you change the label size, all columns and rows are scaled.
 
 **Templates.** You can have several templates:
 

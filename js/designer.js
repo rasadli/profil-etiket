@@ -393,7 +393,9 @@
       </details>
       <details class="dz-sec"><summary>Şablon və etiket ölçüsü</summary>
         <div><label class="f" for="dzName">Şablonun adı</label><input id="dzName" value="${esc(t.name || '')}"></div>
-        <div class="dz-two">${numIn('dzW', g.W, 0.5, 'Etiket eni, mm', 'min="20" max="300"')}${numIn('dzH', g.H, 0.5, 'Etiket hündürlüyü, mm', 'min="20" max="300"')}</div>
+        <div class="dz-two">${numIn('dzW', g.W, 0.5, 'Etiket eni, mm', `min="20" max="300"${D.sizeOpen ? '' : ' disabled'}`)}${numIn('dzH', g.H, 0.5, 'Etiket hündürlüyü, mm', `min="20" max="300"${D.sizeOpen ? '' : ' disabled'}`)}</div>
+        ${D.sizeOpen ? '<p class="muted dz-note">Ölçü kilidi açıqdır. Etiket rulonunuzdan (100×76 mm) fərqli ölçü çapda kəsilə bilər.</p>'
+          : '<p class="muted dz-note">Etiketin ölçüsü rulona uyğun kilidlidir (100×76 mm). <button type="button" data-dz="size-unlock">Ölçünü dəyiş…</button></p>'}
         <span class="f">Səhifə kənarı, mm (yuxarı, sağ, aşağı, sol)</span>
         <div class="dz-four">${[0, 1, 2, 3].map((i) => `<input type="number" step="0.1" min="0" data-mar="${i}" value="${m[i]}" aria-label="Kənar ${['yuxarı', 'sağ', 'aşağı', 'sol'][i]}">`).join('')}</div>
         <div class="dz-three">${numIn('dzBw', nz(b[0], 0), 0.05, 'Çərçivə, mm', 'min="0" max="3"')}
@@ -439,7 +441,8 @@
       if (a) {
         const map = { undo, redo, merge, unmerge, 'row-above': () => insert('row', true), 'row-below': () => insert('row', false), 'col-left': () => insert('col', true), 'col-right': () => insert('col', false),
           'row-del': () => remove('row'), 'col-del': () => remove('col'), 'fmt-copy': copyFmt, 'fmt-paste': pasteFmt, 'bd-all': () => borderPreset('all'), 'bd-outer': () => borderPreset('outer'), 'bd-none': () => borderPreset('none'),
-          'tpl-new': () => tplAction('new'), 'tpl-dup': () => tplAction('dup'), 'tpl-del': () => tplAction('del'), 'tpl-default': () => tplAction('default'), 'tpl-reset': () => tplAction('reset'), 'img-up': uploadImg };
+          'tpl-new': () => tplAction('new'), 'tpl-dup': () => tplAction('dup'), 'tpl-del': () => tplAction('del'), 'tpl-default': () => tplAction('default'), 'tpl-reset': () => tplAction('reset'), 'img-up': uploadImg,
+          'size-unlock': () => { if (confirm('Etiketin ölçüsü printerdəki rulona (100×76 mm) uyğundur. Ölçünü dəyişsəniz etiket çapda kəsilə və ya bir neçə səhifəyə bölünə bilər. Yenə də dəyişmək istəyirsiniz?')) { D.sizeOpen = true; drawProps(); } } };
         if (map[a]) map[a]();
         return;
       }
@@ -526,7 +529,7 @@
     } else if (el.dataset.bdw) setBorder(el.dataset.bdw, 0, Math.max(0.05, n));
     else if (el.dataset.bdc) setBorder(el.dataset.bdc, 2, v);
     else if (id === 'dzName') { mutate('name', (tt) => { tt.name = v; }, { props: false }); drawToolbar(); }
-    else if (id === 'dzW' || id === 'dzH') { if (n >= 20 && n <= 300) mutate(id, (tt) => { tt[id === 'dzW' ? 'width' : 'height'] = n; }, { props: false }); }
+    else if (id === 'dzW' || id === 'dzH') { if (D.sizeOpen && n >= 20 && n <= 300) mutate(id, (tt) => { tt[id === 'dzW' ? 'width' : 'height'] = n; }, { props: false }); }
     else if (el.dataset.mar != null) mutate('mar' + el.dataset.mar, (tt) => { const m = (tt.margin || [0, 0, 0, 0]).slice(); m[+el.dataset.mar] = Math.max(0, n); tt.margin = m; }, { props: false });
     else if (id === 'dzBw') mutate('bw', (tt) => { const b = (tt.border || [0, 'solid', '#000000']).slice(); b[0] = Math.max(0, n); tt.border = b; }, { props: false });
     else if (id === 'dzBc') mutate('bc', (tt) => { const b = (tt.border || [0, 'solid', '#000000']).slice(); b[2] = v; tt.border = b; }, { props: false });

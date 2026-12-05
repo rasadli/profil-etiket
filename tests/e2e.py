@@ -249,6 +249,8 @@ def t_series_template(browser, url, gh):
     page.click('[data-dz="tpl-dup"]')
     page.click(".dz-sec:last-child summary")
     page.fill("#dzName", "Kiçik 80×50")
+    assert page.locator("#dzW").is_disabled() and page.locator("#dzH").is_disabled(), "size must be locked to the roll"
+    page.click('[data-dz="size-unlock"]')  # confirm dialog is accepted by the test
     page.fill("#dzW", "80"); page.fill("#dzH", "50")
     t = tpl(page)
     assert t["width"] == 80 and t["height"] == 50 and t["name"] == "Kiçik 80×50", (t["width"], t["height"], t["name"])
