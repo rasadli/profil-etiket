@@ -35,8 +35,6 @@
     fill($('shift'), data.shifts.map((s) => [s, s]), sv.shift);
     $('length').value = sv.length ?? data.defaults?.length ?? 6;
     $('pieces').value = sv.pieces ?? data.defaults?.pieces ?? 4;
-    const w = +data.label?.width || 100, h = +data.label?.height || 76;
-    $('pageSize').textContent = `@page{size:${w}mm ${h}mm;margin:0}`;
   }
 
   function render() {
@@ -45,13 +43,17 @@
     save(st);
     const v = E.labelValues(data, { ...st, date: new Date() });
     const p = data.profiles.find((x) => x.id === st.profileId) || {};
-    $('pv').innerHTML = E.labelHTML(data, v, E.safeSrc(p.image));
+    const tpl = E.pickTemplate(data, v.seriesId);
+    const w = +tpl?.width || 100, h = +tpl?.height || 76;
+    const page = `@page{size:${w}mm ${h}mm;margin:0}`;
+    if ($('pageSize').textContent !== page) $('pageSize').textContent = page;
+    $('pv').innerHTML = E.labelHTML(data, v, E.safeSrc(p.image), null, tpl);
     const lab = $('pv').firstElementChild;
     E.fitAll(lab);
     scale();
-    $('sTotal').textContent = v.total || '—';
+    $('sTotal').textContent = E.fieldText(tpl, 'total', v) || '—';
     $('sKg').textContent = p.kgPerM ? String(p.kgPerM).replace('.', ',') : '—';
-    $('sW').textContent = v.weight || '—';
+    $('sW').textContent = E.fieldText(tpl, 'weight', v) || (v.raw.weight != null ? Math.round(v.raw.weight) + ' kq' : '—');
     const warns = [];
     if (!p.id) warns.push('Bu seriyada profil yoxdur.');
     else {

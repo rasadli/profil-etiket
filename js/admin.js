@@ -24,11 +24,12 @@
   function refImages(d) {
     const s = new Set(d.profiles.map((p) => p.image).filter(Boolean));
     if (d.company?.logo) s.add(d.company.logo); if (d.company?.qr) s.add(d.company.qr);
+    for (const t of d.layout?.templates || []) for (const c of t.cells || []) if (c.content?.type === 'image' && c.content.src === 'custom' && c.content.path) s.add(c.content.path);
     return s;
   }
-  function setLoaded(d, text) {
-    S.data = d; S.origStr = text ?? JSON.stringify(d); S.origImages = refImages(d);
-    if (text) S.origStr = JSON.stringify(JSON.parse(text));
+  function setLoaded(d) {
+    E.ensureLayout(d); // older data.json without a layout gets the default template (not counted as a change)
+    S.data = d; S.origStr = JSON.stringify(d); S.origImages = refImages(d);
   }
   function getPath(o, path) { return path.split('.').reduce((a, k) => (a == null ? a : a[k]), o); }
   function setPath(o, path, val) {
@@ -176,7 +177,7 @@
 
   /* ---------- Company & label ---------- */
   function viewCompany() {
-    const d = S.data, c = d.company, L = d.label || {};
+    const d = S.data, c = d.company;
     const inp = (path, label, type = 'text', extra = '') => `<div><label class="f" for="c_${path}">${esc(label)}</label><input id="c_${path}" data-bind="${path}" type="${type}" value="${esc(getPath(d, path) ?? '')}" ${extra}></div>`;
     return `<div class="sec">
       <div class="card sec"><h3>Alt hissə</h3><div class="grid2">${inp('company.phone', 'Telefon')}${inp('company.website', 'Sayt (etiketdə)')}</div>${inp('company.madeIn', 'Loqo altındakı yazı')}</div>
@@ -185,11 +186,9 @@
         <div class="card"><span class="f">QR kod</span>${imgSrc(c.qr) ? `<img src="${esc(imgSrc(c.qr))}" alt="QR">` : '<p class="muted">QR yoxdur</p>'}
           ${inp('company.qrText', 'QR-in ünvanı (mətn)')}<div class="tools" style="margin:10px 0 0"><button type="button" data-act="genQr">Bu ünvandan QR yarat</button><button type="button" data-act="upQr">Şəkil yüklə</button></div></div>
       </div>
-      <div class="card sec"><h3>Etiket ayarları</h3><div class="grid2">
-        ${inp('defaults.length', 'Standart uzunluq (m)', 'number', 'step="0.1" min="0"')}${inp('defaults.pieces', 'Bağlamada standart ədəd', 'number', 'step="1" min="1"')}
-        ${inp('label.width', 'Etiket eni (mm)', 'number', 'step="1" min="20"')}${inp('label.height', 'Etiket hündürlüyü (mm)', 'number', 'step="1" min="20"')}
-        ${inp('label.weightUnit', 'Çəki vahidi')}<div><label class="f" for="c_hlc">Vurğulanan xanaların rəngi</label><input id="c_hlc" type="color" data-bind="label.highlightColor" value="${esc(L.highlightColor || '#f8cbad')}"></div></div>
-        <label class="chk"><input type="checkbox" data-bind="label.highlight" ${L.highlight === false ? '' : 'checked'}> Vurğulanan xanaları rəngli çap et</label></div>
+      <div class="card sec"><h3>Standart dəyərlər</h3><div class="grid2">
+        ${inp('defaults.length', 'Standart uzunluq (m)', 'number', 'step="0.1" min="0"')}${inp('defaults.pieces', 'Bağlamada standart ədəd', 'number', 'step="1" min="1"')}</div>
+        <p class="muted" style="margin:0">Etiketin ölçüsü, vurğu rəngi, xanaları və formatları (məs. çəki vahidi) “Etiket dizaynı” bölməsində dəyişdirilir.</p></div>
       <div class="card"><h3>Etiket mətnləri</h3><table class="list stack"><thead><tr><th>Xana</th><th>Azərbaycanca</th><th>İngiliscə</th></tr></thead><tbody>
         ${Object.entries(CAPTIONS).map(([k, n]) => `<tr><td>${esc(n)}</td><td><input data-bind="captions.${k}.0" value="${esc(d.captions[k]?.[0] ?? '')}" aria-label="${esc(n)} AZ"></td><td><input data-bind="captions.${k}.1" value="${esc(d.captions[k]?.[1] ?? '')}" aria-label="${esc(n)} EN"></td></tr>`).join('')}
       </tbody></table></div>
@@ -284,7 +283,7 @@
   $('importFile').addEventListener('change', async (e) => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
     try {
-      const d = JSON.parse(await f.text()); const err = validate(d); if (err) throw new Error(err);
+      const d = E.ensureLayout(JSON.parse(await f.text())); const err = validate(d); if (err) throw new Error(err);
       if (!confirm('Cari məlumatlar idxal edilən faylla əvəz olunsun? (Yayımlayana qədər sayt dəyişməyəcək)')) return;
       S.data = d; render(); appMsg('Fayl idxal olundu. Yoxlayıb “Yayımla” düyməsini basın.', 'ok');
     } catch (err) { appMsg('İdxal alınmadı: ' + err.message); }
@@ -341,7 +340,7 @@
     const head = await gh.head();
     const f = await gh.readText('data/data.json', head);
     const d = JSON.parse(f.text);
-    S.gh = gh; S.head = head; S.dataSha = f.sha; setLoaded(d, f.text);
+    S.gh = gh; S.head = head; S.dataSha = f.sha; setLoaded(d);
     const store = { owner: c.owner, repo: c.repo, branch: c.branch, token: c.token };
     try {
       sessionStorage.setItem(CRED, JSON.stringify(store));
