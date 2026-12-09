@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "company": {
   "madeIn": "Made in Azerbaijan",
   "phone": "+994505554141",
@@ -711,11 +711,794 @@
    "TURN"
   ]
  },
- "label": {
-  "width": 100,
-  "height": 76,
-  "highlight": true,
-  "highlightColor": "#f8cbad",
-  "weightUnit": "kq"
- }
+ "layout": {
+  "default": "t1",
+  "templates": [
+   {
+    "id": "t1",
+    "name": "Standart 100×76",
+    "width": 99,
+    "height": 74,
+    "margin": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "border": [
+     0.25,
+     "solid",
+     "#000000"
+    ],
+    "highlight": "#f8cbad",
+    "cols": [
+     28.8608,
+     11.7732,
+     1.4086,
+     10.3646,
+     11.7732,
+     11.7732,
+     11.7732,
+     11.7732
+    ],
+    "rows": [
+     3.8559,
+     3.8559,
+     3.8559,
+     3.8559,
+     3.8559,
+     3.8559,
+     3.8559,
+     3.8559,
+     3.8559,
+     3.8559,
+     3.8559,
+     3.8559,
+     3.8559,
+     3.8559,
+     17.3075,
+     1.65,
+     2.56
+    ],
+    "base": {
+     "font": "Calibri",
+     "fs": 1.7,
+     "unit": "mm",
+     "b": true,
+     "i": false,
+     "u": false,
+     "color": "#000000",
+     "ha": "center",
+     "va": "middle",
+     "wrap": false,
+     "fit": true,
+     "rot": 0,
+     "lh": 1.05,
+     "pad": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "fill": "",
+     "bd": {
+      "t": 0,
+      "r": [
+       0.2,
+       "solid",
+       "#000000"
+      ],
+      "b": [
+       0.2,
+       "solid",
+       "#000000"
+      ],
+      "l": 0
+     }
+    },
+    "cells": [
+     {
+      "r": 0,
+      "c": 0,
+      "content": {
+       "type": "caption",
+       "key": "series",
+       "lang": 0
+      },
+      "style": {
+       "fs": 1.7
+      }
+     },
+     {
+      "r": 1,
+      "c": 0,
+      "content": {
+       "type": "caption",
+       "key": "series",
+       "lang": 1
+      },
+      "style": {
+       "fs": 1.7
+      }
+     },
+     {
+      "r": 0,
+      "c": 1,
+      "content": {
+       "type": "field",
+       "field": "series"
+      },
+      "style": {
+       "fs": 3.6,
+       "fill": "@hl"
+      },
+      "rs": 2,
+      "cs": 3
+     },
+     {
+      "r": 0,
+      "c": 4,
+      "content": {
+       "type": "caption",
+       "key": "profile",
+       "lang": 0
+      },
+      "style": {
+       "fs": 1.7
+      },
+      "cs": 2
+     },
+     {
+      "r": 1,
+      "c": 4,
+      "content": {
+       "type": "caption",
+       "key": "profile",
+       "lang": 1
+      },
+      "style": {
+       "fs": 1.7
+      },
+      "cs": 2
+     },
+     {
+      "r": 0,
+      "c": 6,
+      "content": {
+       "type": "field",
+       "field": "profileAz"
+      },
+      "style": {
+       "fs": 1.9,
+       "fill": "@hl"
+      },
+      "cs": 2
+     },
+     {
+      "r": 1,
+      "c": 6,
+      "content": {
+       "type": "field",
+       "field": "profileEn"
+      },
+      "style": {
+       "fs": 1.6
+      },
+      "cs": 2
+     },
+     {
+      "r": 2,
+      "c": 0,
+      "content": {
+       "type": "caption",
+       "key": "code",
+       "lang": 0
+      },
+      "style": {
+       "fs": 1.7
+      }
+     },
+     {
+      "r": 3,
+      "c": 0,
+      "content": {
+       "type": "caption",
+       "key": "code",
+       "lang": 1
+      },
+      "style": {
+       "fs": 1.7
+      }
+     },
+     {
+      "r": 2,
+      "c": 1,
+      "content": {
+       "type": "field",
+       "field": "code"
+      },
+      "style": {
+       "fs": 2.4
+      },
+      "rs": 2,
+      "cs": 3
+     },
+     {
+      "r": 2,
+      "c": 4,
+      "content": {
+       "type": "caption",
+       "key": "rubber",
+       "lang": 0
+      },
+      "style": {
+       "fs": 1.35
+      },
+      "cs": 2
+     },
+     {
+      "r": 3,
+      "c": 4,
+      "content": {
+       "type": "caption",
+       "key": "rubber",
+       "lang": 1
+      },
+      "style": {
+       "fs": 1.35
+      },
+      "cs": 2
+     },
+     {
+      "r": 2,
+      "c": 6,
+      "content": {
+       "type": "field",
+       "field": "rubberAz"
+      },
+      "style": {
+       "fs": 1.8
+      },
+      "cs": 2
+     },
+     {
+      "r": 3,
+      "c": 6,
+      "content": {
+       "type": "field",
+       "field": "rubberEn"
+      },
+      "style": {
+       "fs": 1.8
+      },
+      "cs": 2
+     },
+     {
+      "r": 4,
+      "c": 0,
+      "content": {
+       "type": "caption",
+       "key": "body",
+       "lang": 0
+      },
+      "style": {
+       "fs": 1.7
+      }
+     },
+     {
+      "r": 5,
+      "c": 0,
+      "content": {
+       "type": "caption",
+       "key": "body",
+       "lang": 1
+      },
+      "style": {
+       "fs": 1.7
+      }
+     },
+     {
+      "r": 4,
+      "c": 1,
+      "content": {
+       "type": "field",
+       "field": "bodyAz"
+      },
+      "style": {
+       "fs": 2.8
+      },
+      "rs": 2,
+      "cs": 4
+     },
+     {
+      "r": 4,
+      "c": 5,
+      "content": {
+       "type": "field",
+       "field": "bodyEn"
+      },
+      "style": {
+       "fs": 2.8
+      },
+      "rs": 2,
+      "cs": 3
+     },
+     {
+      "r": 6,
+      "c": 0,
+      "content": {
+       "type": "caption",
+       "key": "lamination",
+       "lang": 0
+      },
+      "style": {
+       "fs": 1.7
+      },
+      "rs": 2
+     },
+     {
+      "r": 6,
+      "c": 1,
+      "content": {
+       "type": "caption",
+       "key": "outside",
+       "lang": 0
+      },
+      "style": {
+       "fs": 1.9
+      },
+      "rs": 2
+     },
+     {
+      "r": 6,
+      "c": 2,
+      "content": {
+       "type": "field",
+       "field": "lamOutAz"
+      },
+      "style": {
+       "fs": 2.1,
+       "fill": "@hl"
+      },
+      "rs": 2,
+      "cs": 3
+     },
+     {
+      "r": 6,
+      "c": 5,
+      "content": {
+       "type": "caption",
+       "key": "inside",
+       "lang": 0
+      },
+      "style": {
+       "fs": 1.9
+      },
+      "rs": 2
+     },
+     {
+      "r": 6,
+      "c": 6,
+      "content": {
+       "type": "field",
+       "field": "lamInAz"
+      },
+      "style": {
+       "fs": 2.1,
+       "fill": "@hl"
+      },
+      "rs": 2,
+      "cs": 2
+     },
+     {
+      "r": 8,
+      "c": 0,
+      "content": {
+       "type": "caption",
+       "key": "lamination",
+       "lang": 1
+      },
+      "style": {
+       "fs": 1.7
+      },
+      "rs": 2
+     },
+     {
+      "r": 8,
+      "c": 1,
+      "content": {
+       "type": "caption",
+       "key": "outside",
+       "lang": 1
+      },
+      "style": {
+       "fs": 1.7
+      },
+      "rs": 2
+     },
+     {
+      "r": 8,
+      "c": 2,
+      "content": {
+       "type": "field",
+       "field": "lamOutEn"
+      },
+      "style": {
+       "fs": 2.1
+      },
+      "rs": 2,
+      "cs": 3
+     },
+     {
+      "r": 8,
+      "c": 5,
+      "content": {
+       "type": "caption",
+       "key": "inside",
+       "lang": 1
+      },
+      "style": {
+       "fs": 1.7
+      },
+      "rs": 2
+     },
+     {
+      "r": 8,
+      "c": 6,
+      "content": {
+       "type": "field",
+       "field": "lamInEn"
+      },
+      "style": {
+       "fs": 2.1
+      },
+      "rs": 2,
+      "cs": 2
+     },
+     {
+      "r": 10,
+      "c": 0,
+      "content": {
+       "type": "caption",
+       "key": "length",
+       "lang": 0
+      },
+      "style": {
+       "fs": 1.7
+      }
+     },
+     {
+      "r": 11,
+      "c": 0,
+      "content": {
+       "type": "caption",
+       "key": "length",
+       "lang": 1
+      },
+      "style": {
+       "fs": 1.7
+      }
+     },
+     {
+      "r": 10,
+      "c": 1,
+      "content": {
+       "type": "field",
+       "field": "length"
+      },
+      "style": {
+       "fs": 2.8,
+       "fill": "@hl"
+      },
+      "rs": 2
+     },
+     {
+      "r": 10,
+      "c": 2,
+      "content": {
+       "type": "caption",
+       "key": "total",
+       "lang": 0
+      },
+      "style": {
+       "fs": 1.7
+      },
+      "cs": 3
+     },
+     {
+      "r": 11,
+      "c": 2,
+      "content": {
+       "type": "caption",
+       "key": "total",
+       "lang": 1
+      },
+      "style": {
+       "fs": 1.7
+      },
+      "cs": 3
+     },
+     {
+      "r": 10,
+      "c": 5,
+      "content": {
+       "type": "field",
+       "field": "total"
+      },
+      "style": {
+       "fs": 2.8,
+       "fill": "@hl"
+      },
+      "rs": 2
+     },
+     {
+      "r": 10,
+      "c": 6,
+      "content": {
+       "type": "caption",
+       "key": "weight",
+       "lang": 0
+      },
+      "style": {
+       "fs": 1.2
+      }
+     },
+     {
+      "r": 11,
+      "c": 6,
+      "content": {
+       "type": "caption",
+       "key": "weight",
+       "lang": 1
+      },
+      "style": {
+       "fs": 1.2
+      }
+     },
+     {
+      "r": 10,
+      "c": 7,
+      "content": {
+       "type": "field",
+       "field": "weight",
+       "fmt": "0 \"kq\""
+      },
+      "style": {
+       "fs": 2.8
+      },
+      "rs": 2
+     },
+     {
+      "r": 12,
+      "c": 0,
+      "content": {
+       "type": "caption",
+       "key": "date",
+       "lang": 0
+      },
+      "style": {
+       "fs": 1.6
+      }
+     },
+     {
+      "r": 13,
+      "c": 0,
+      "content": {
+       "type": "caption",
+       "key": "date",
+       "lang": 1
+      },
+      "style": {
+       "fs": 1.6
+      }
+     },
+     {
+      "r": 12,
+      "c": 1,
+      "content": {
+       "type": "field",
+       "field": "date"
+      },
+      "style": {
+       "fs": 3.6
+      },
+      "rs": 2,
+      "cs": 4
+     },
+     {
+      "r": 12,
+      "c": 5,
+      "content": {
+       "type": "caption",
+       "key": "shift",
+       "lang": 0
+      },
+      "style": {
+       "fs": 2.4
+      },
+      "cs": 2
+     },
+     {
+      "r": 13,
+      "c": 5,
+      "content": {
+       "type": "caption",
+       "key": "shift",
+       "lang": 1
+      },
+      "style": {
+       "fs": 2.4
+      },
+      "cs": 2
+     },
+     {
+      "r": 12,
+      "c": 7,
+      "content": {
+       "type": "field",
+       "field": "shift"
+      },
+      "style": {
+       "fs": 2.6,
+       "fill": "@hl"
+      },
+      "rs": 2
+     },
+     {
+      "r": 14,
+      "c": 0,
+      "rs": 3,
+      "cs": 3,
+      "content": {
+       "type": "image",
+       "src": "profile",
+       "fit": "contain"
+      },
+      "style": {
+       "bd": {
+        "t": 0,
+        "r": 0,
+        "b": 0,
+        "l": 0
+       },
+       "pad": [
+        0.8,
+        0,
+        0.8,
+        1
+       ]
+      }
+     },
+     {
+      "r": 14,
+      "c": 3,
+      "cs": 2,
+      "content": {
+       "type": "image",
+       "src": "logo",
+       "fit": "contain"
+      },
+      "style": {
+       "bd": {
+        "t": 0,
+        "r": 0,
+        "b": 0,
+        "l": 0
+       },
+       "pad": [
+        2.6338,
+        0,
+        1.6738,
+        0.4452
+       ]
+      }
+     },
+     {
+      "r": 15,
+      "c": 3,
+      "rs": 2,
+      "cs": 2,
+      "content": {
+       "type": "field",
+       "field": "madeIn"
+      },
+      "style": {
+       "bd": {
+        "t": 0,
+        "r": 0,
+        "b": 0,
+        "l": 0
+       },
+       "fs": 1.9,
+       "lh": 1.5,
+       "pad": [
+        0,
+        0,
+        0.24,
+        0.4452
+       ]
+      }
+     },
+     {
+      "r": 14,
+      "c": 5,
+      "cs": 3,
+      "content": {
+       "type": "image",
+       "src": "qr",
+       "fit": "contain"
+      },
+      "style": {
+       "bd": {
+        "t": 0,
+        "r": 0,
+        "b": 0,
+        "l": 0
+       },
+       "va": "top",
+       "pad": [
+        0.8,
+        0.5548,
+        3.0075,
+        0
+       ]
+      }
+     },
+     {
+      "r": 15,
+      "c": 5,
+      "cs": 3,
+      "content": {
+       "type": "field",
+       "field": "phone",
+       "fmt": "TEL: @"
+      },
+      "style": {
+       "bd": {
+        "t": 0,
+        "r": 0,
+        "b": 0,
+        "l": 0
+       },
+       "fs": 1.5,
+       "lh": 1.1,
+       "b": false,
+       "pad": [
+        0,
+        0.5548,
+        0,
+        0
+       ]
+      }
+     },
+     {
+      "r": 16,
+      "c": 5,
+      "cs": 3,
+      "content": {
+       "type": "field",
+       "field": "website"
+      },
+      "style": {
+       "bd": {
+        "t": 0,
+        "r": 0,
+        "b": 0,
+        "l": 0
+       },
+       "fs": 1.6,
+       "lh": 1.1,
+       "pad": [
+        0,
+        0.5548,
+        0.8,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "updatedAt": "2026-12-09T13:16:14.324Z"
 }
