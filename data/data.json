@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "company": {
   "madeIn": "Made in Azerbaijan",
   "phone": "+994505554141",
@@ -717,7 +717,7 @@
    {
     "id": "t1",
     "name": "Standart 100×76",
-    "width": 100,
+    "width": 99,
     "height": 70,
     "margin": [
      0.2,
@@ -1500,5 +1500,5 @@
    }
   ]
  },
- "updatedAt": "2026-12-09T13:25:04.460Z"
+ "updatedAt": "2026-12-09T13:26:08.243Z"
 }
