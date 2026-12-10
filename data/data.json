@@ -1,5 +1,5 @@
 {
- "version": 14,
+ "version": 15,
  "company": {
   "madeIn": "Made in Azerbaijan",
   "phone": "+994505554141",
@@ -722,7 +722,7 @@
     "margin": [
      0.15,
      0.15,
-     0.3,
+     0.15,
      0.15
     ],
     "border": [
@@ -1500,5 +1500,5 @@
    }
   ]
  },
- "updatedAt": "2026-12-10T09:06:12.346Z"
+ "updatedAt": "2026-12-10T09:08:42.622Z"
 }
