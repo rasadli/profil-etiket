@@ -1,5 +1,5 @@
 {
- "version": 20,
+ "version": 21,
  "company": {
   "madeIn": "Made in Azerbaijan",
   "phone": "+994505554141",
@@ -455,7 +455,7 @@
    "code": "-----",
    "kgPerM": 0.955,
    "rubber": "r1",
-   "image": ""
+   "image": "images/profiles/p41-mxhcr9du.jpg"
   },
   {
    "id": "p42",
@@ -1520,5 +1520,5 @@
    }
   ]
  },
- "updatedAt": "2026-12-10T09:16:21.619Z"
+ "updatedAt": "2026-12-10T09:26:37.991Z"
 }
