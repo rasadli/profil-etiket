@@ -1,5 +1,5 @@
 {
- "version": 26,
+ "version": 27,
  "company": {
   "madeIn": "Made in Azerbaijan",
   "phone": "+994505554141",
@@ -806,11 +806,11 @@
   ],
   "rubber": [
    "REZİN NÖVÜ VƏ RƏNGİ",
-   "RUBBER TYUPE & COLOR"
+   "RUBBER TYPE & COLOR"
   ],
   "body": [
    "GÖVDƏ RƏNGİ",
-   "BODY COLOUR"
+   "BODY COLOR"
   ],
   "lamination": [
    "ÜZLƏMƏ RƏNGİ",
@@ -1654,5 +1654,5 @@
    }
   ]
  },
- "updatedAt": "2026-12-11T12:22:43.839Z"
+ "updatedAt": "2026-12-11T12:27:08.269Z"
 }
