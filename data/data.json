@@ -1,5 +1,5 @@
 {
- "version": 21,
+ "version": 22,
  "company": {
   "madeIn": "Made in Azerbaijan",
   "phone": "+994505554141",
@@ -22,10 +22,6 @@
    "name": "LEYSAN"
   },
   {
-   "id": "s3",
-   "name": "TUFAN"
-  },
-  {
    "id": "s4",
    "name": "PİMAPEN S60"
   },
@@ -44,6 +40,10 @@
   {
    "id": "s8",
    "name": "KÖMƏKÇİLƏR"
+  },
+  {
+   "id": "s3",
+   "name": "TUFAN"
   }
  ],
  "profiles": [
@@ -105,7 +105,7 @@
    "code": "-----",
    "kgPerM": 0.265,
    "rubber": "r0",
-   "image": ""
+   "image": "images/profiles/p06-mxiro2yd.jpg"
   },
   {
    "id": "p07",
@@ -115,7 +115,7 @@
    "code": "-----",
    "kgPerM": 0.27,
    "rubber": "r0",
-   "image": ""
+   "image": "images/profiles/p07-mxiroa4u.jpg"
   },
   {
    "id": "p08",
@@ -125,7 +125,7 @@
    "code": "-----",
    "kgPerM": 0.245,
    "rubber": "r0",
-   "image": ""
+   "image": "images/profiles/p08-mxirof3g.jpg"
   },
   {
    "id": "p09",
@@ -185,7 +185,7 @@
    "code": "-----",
    "kgPerM": 0.195,
    "rubber": "r0",
-   "image": ""
+   "image": "images/profiles/p14-mxirnak4.jpg"
   },
   {
    "id": "p15",
@@ -1520,5 +1520,5 @@
    }
   ]
  },
- "updatedAt": "2026-12-10T09:26:37.991Z"
+ "updatedAt": "2026-12-11T09:11:50.941Z"
 }
