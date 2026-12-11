@@ -141,6 +141,67 @@ def publish(page):
     page.locator("#appMsg.ok", has_text="Yayımlandı").wait_for(timeout=15000)
 
 
+@check("weight per body colour: edit in admin, publish, operator uses the colour's kg/m")
+def t_color_weight(browser, url, gh):
+    ctx, page, errors = admin_login(browser, url, gh)
+    assert page.text_content("#status") == "Dəyişiklik yoxdur", "colour ids must not count as a change"
+    p = [x for x in gh.data()["profiles"] if x["id"] == "p01"][0]
+    assert not p.get("kgByColor") and p["kgPerM"] == 1.38, p
+    W = lambda cid: f'#wTable input[data-pid="p01"][data-cid="{cid}"]'
+    # 1. the weights table: one column per colour, empty = standard (shown as placeholder)
+    page.click("#tabs button[data-t=weights]")
+    assert page.locator("#wTable thead th").count() == 2 + 4
+    assert page.get_attribute(W("c2"), "placeholder") == "1,38"
+    page.fill(W("c2"), "1,5")
+    assert "Yayımlanmamış" in page.text_content("#status")
+    page.fill(W("c3"), "1,4x")
+    assert "bad" in page.get_attribute(W("c3"), "class")
+    page.fill(W("c3"), "")
+    # 2. renaming a colour keeps its weights
+    page.click("#tabs button[data-t=bodyColors]")
+    page.fill('input[data-bind="bodyColors.1.az"]', "BOZ")
+    # 3. the profile dialog shows and edits the same values
+    page.click("#tabs button[data-t=profiles]")
+    page.click('button[data-act=editProfile][data-id="p01"]')
+    assert page.input_value("#pKgC-c2") == "1,5"
+    assert page.locator('label[for="pKgC-c2"]').text_content() == "BOZ"
+    page.fill("#pKgC-c4", "1.6")
+    page.click("#dlgSave")
+    assert "+ 2 rəng" in page.locator("#view tbody tr", has=page.locator('[data-id="p01"]')).first.text_content()
+    # 4. a new colour gets its own column; deleting a colour removes its weights
+    page.click("#tabs button[data-t=bodyColors]")
+    page.click('button[data-act=add][data-list=bodyColors]')
+    page.locator("#view tbody tr:last-child input").first.fill("YAŞIL")
+    page.locator("#view tbody tr:last-child input").nth(1).fill("GREEN")
+    page.click("#tabs button[data-t=weights]")
+    assert page.locator("#wTable thead th").count() == 2 + 5
+    new_in = page.locator('#wTable input[data-pid="p01"]').last
+    new_id = new_in.get_attribute("data-cid")
+    new_in.fill("1,7")
+    page.click("#tabs button[data-t=bodyColors]")
+    page.click('button[data-act=del][data-list=bodyColors][data-i="3"]')  # 4th colour (c4)
+    # 5. publish and check the data
+    publish(page)
+    d = gh.data()
+    assert all(b.get("id") for b in d["bodyColors"]), d["bodyColors"]
+    assert [b["az"] for b in d["bodyColors"]][1] == "BOZ"
+    p = [x for x in d["profiles"] if x["id"] == "p01"][0]
+    assert p["kgByColor"] == {"c2": 1.5, new_id: 1.7}, p
+    assert p["kgPerM"] == 1.38
+    assert not any("c4" in (x.get("kgByColor") or {}) for x in d["profiles"])
+    # 6. operator page: the weight follows the chosen colour
+    octx, op, oerr = operator_page(browser, url, gh, scale=1)
+    op.select_option("#series", value=p["series"]); op.select_option("#profile", value="p01")
+    op.fill("#length", "6"); op.fill("#pieces", "4")
+    for body, kg, w in (("AĞ", "1,38", "33 kq"), ("BOZ", "1,5", "36 kq"), ("YAŞIL", "1,7", "41 kq")):
+        op.select_option("#body", value=body)
+        assert op.text_content("#sKg") == kg, (body, op.text_content("#sKg"))
+        assert op.text_content("#sW") == w, (body, op.text_content("#sW"))
+        assert w.split()[0] in op.text_content("#pv .label"), body
+    assert not oerr and not errors, (oerr, errors)
+    octx.close(); ctx.close()
+
+
 @check("designer: resize, merge, style, content, format, undo/redo, insert/delete, publish, reload, operator page")
 def t_designer(browser, url, gh):
     ctx, page, errors = admin_login(browser, url, gh)
@@ -353,7 +414,7 @@ def t_click_scroll(browser, url, gh):
     ctx.close()
 
 
-TESTS = [("designer", t_designer), ("clickscroll", t_click_scroll), ("series", t_series_template), ("reset", t_reset), ("small", t_small)]
+TESTS = [("colorweight", t_color_weight), ("designer", t_designer), ("clickscroll", t_click_scroll), ("series", t_series_template), ("reset", t_reset), ("small", t_small)]
 
 if __name__ == "__main__":
     main()

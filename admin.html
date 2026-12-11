@@ -44,6 +44,9 @@ dialog::backdrop{background:#0008}
 .dlgf{display:grid;gap:12px;align-content:start}
 .imgbox{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .imgbox img{width:120px;height:78px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:6px}
+.kgcolors{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}.kgcolors label{font-size:13px;color:var(--mute);display:block;margin-bottom:2px}
+.kgin{width:96px;min-height:36px;padding:4px 8px;text-align:right}.kgcolors .kgin{width:100%}.kgin::placeholder{color:#c4c4c4;font-style:italic}.kgin.bad{border-color:#c0392b;background:#fdecea}
+.wscroll{overflow-x:auto}.wscroll th.c,.wscroll td.c{text-align:right}
 .dlgfoot{display:flex;gap:10px;justify-content:flex-end;padding:14px 20px;border-top:1px solid var(--line)}
 .mini{background:repeating-linear-gradient(45deg,transparent 0 10px,light-dark(#0000000a,#ffffff08) 10px 20px);border-radius:10px;padding:12px;overflow:hidden}
 .mini .box{position:relative}.mini .label{position:absolute;left:0;top:0;transform-origin:0 0}
@@ -106,6 +109,7 @@ dialog::backdrop{background:#0008}
       <button role="tab" data-t="profiles">Profillər</button>
       <button role="tab" data-t="series">Seriyalar</button>
       <button role="tab" data-t="bodyColors">Gövdə rəngləri</button>
+      <button role="tab" data-t="weights">Rəngə görə çəki</button>
       <button role="tab" data-t="laminations">Üzləmə rəngləri</button>
       <button role="tab" data-t="rubbers">Rezin növləri</button>
       <button role="tab" data-t="shifts">Növbələr</button>
@@ -125,8 +129,9 @@ dialog::backdrop{background:#0008}
       <div><label class="f" for="pEn">Ad (İngiliscə)</label><input id="pEn"></div>
       <div class="grid2">
         <div><label class="f" for="pCode">Kod</label><input id="pCode"></div>
-        <div><label class="f" for="pKg">Çəki, kq/m</label><input id="pKg" type="number" step="0.001" min="0" inputmode="decimal"></div>
+        <div><label class="f" for="pKg">Standart çəki, kq/m</label><input id="pKg" type="text" inputmode="decimal" autocomplete="off"></div>
       </div>
+      <div><span class="f">Rəngə görə çəki, kq/m <span class="muted">(boş = standart çəki)</span></span><div id="pKgColors" class="kgcolors"></div></div>
       <div><label class="f" for="pRubber">Rezin növü</label><select id="pRubber"></select></div>
       <div><span class="f">Profil şəkli</span>
         <div class="imgbox"><img id="pImg" alt="" class="hidden"><span id="pNoImg" class="muted">Şəkil yoxdur</span>

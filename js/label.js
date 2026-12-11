@@ -52,12 +52,12 @@
     E.fitAll(lab);
     scale();
     $('sTotal').textContent = E.fieldText(tpl, 'total', v) || '—';
-    $('sKg').textContent = p.kgPerM ? String(p.kgPerM).replace('.', ',') : '—';
+    $('sKg').textContent = v.raw.kgPerM ? String(v.raw.kgPerM).replace('.', ',') : '—';
     $('sW').textContent = E.fieldText(tpl, 'weight', v) || (v.raw.weight != null ? Math.round(v.raw.weight) + ' kq' : '—');
     const warns = [];
     if (!p.id) warns.push('Bu seriyada profil yoxdur.');
     else {
-      if (!p.kgPerM) warns.push('Bu profil üçün çəki (kq/m) daxil edilməyib — brüt çəki boş çıxacaq.');
+      if (!v.raw.kgPerM) warns.push('Bu profil (bu rəngdə) üçün çəki (kq/m) daxil edilməyib — brüt çəki boş çıxacaq.');
       if (!p.image) warns.push('Bu profilin şəkli yoxdur.');
     }
     if (!(st.length > 0)) warns.push('Uzunluğu düzgün daxil edin.');

@@ -172,6 +172,13 @@
   /* Adds a layout to data that has none (sites made before the designer existed). */
   function ensureLayout(data) {
     if (!data || typeof data !== 'object') return data;
+    // Body colours get a stable id: per-colour weights (profile.kgByColor) are keyed by it,
+    // so renaming a colour keeps its weights. Old data gets c1, c2, ... in list order.
+    if (Array.isArray(data.bodyColors)) {
+      const used = new Set(data.bodyColors.map((b) => b && b.id).filter(Boolean));
+      let n = 1;
+      for (const b of data.bodyColors) if (b && typeof b === 'object' && !b.id) { while (used.has('c' + n)) n++; b.id = 'c' + n; used.add(b.id); }
+    }
     const L = data.layout;
     if (!L || !Array.isArray(L.templates) || !L.templates.length) {
       data.layout = { default: 't1', templates: [defaultTemplate(data)] };

@@ -10,7 +10,7 @@
     outside: 'Çöl', inside: 'İç', length: 'Uzunluq', total: 'Ümumi uzunluq', weight: 'Brüt çəki', date: 'Qablaşdırılma tarixi', shift: 'Növbə',
   };
   const LISTS = {
-    bodyColors: { title: 'Gövdə rəngləri', note: 'Etiketdə “Gövdə rəngi / Body colour” xanasına yazılır.' },
+    bodyColors: { title: 'Gövdə rəngləri', note: 'Etiketdə “Gövdə rəngi / Body colour” xanasına yazılır. Hər rəng üçün profil çəkisi “Rəngə görə çəki” bölməsində yazılır; adı dəyişəndə çəkilər qalır.' },
     laminations: { title: 'Üzləmə rəngləri', note: 'Çöl və iç üzləmə üçün eyni siyahı istifadə olunur.' },
     rubbers: { title: 'Rezin növləri', note: 'Hər profil üçün rezin növü profil kartında seçilir. İstifadə olunan növ silinə bilməz.' },
   };
@@ -38,6 +38,15 @@
     cur[ks[ks.length - 1]] = val;
   }
 
+  /* '' -> null; '1,38' -> 1.38; anything else that is not a number >= 0 -> NaN */
+  function parseKg(t) {
+    const s = String(t ?? '').replace(',', '.').trim();
+    if (s === '') return null;
+    return /^\d*\.?\d+$|^\d+\.$/.test(s) ? Number(s) : NaN;
+  }
+  const kgStr = (k) => (k == null || k === '' ? '' : String(k).replace('.', ','));
+  const colorKgCount = (p) => Object.values(p.kgByColor || {}).filter((x) => x != null && x !== '').length;
+
   function validate(d) {
     if (!d || typeof d !== 'object') return 'Fayl düzgün deyil.';
     for (const k of ['series', 'profiles', 'bodyColors', 'laminations', 'rubbers', 'shifts']) if (!Array.isArray(d[k])) return `“${k}” siyahısı yoxdur.`;
@@ -48,6 +57,7 @@
       if (!sids.has(p.series)) return `“${p.az}” profilinin seriyası tapılmadı.`;
       if (!rids.has(p.rubber)) return `“${p.az}” profilinin rezin növü tapılmadı.`;
       if (p.kgPerM != null && !(Number(p.kgPerM) >= 0)) return `“${p.az}” profilinin çəkisi yanlışdır.`;
+      if (p.kgByColor != null && (typeof p.kgByColor !== 'object' || Object.values(p.kgByColor).some((k) => k != null && !(Number(k) >= 0)))) return `“${p.az}” profilinin rəngə görə çəkisi yanlışdır.`;
     }
     if (d.series.some((s) => !String(s.name || '').trim())) return 'Adı boş olan seriya var.';
     const L = d.layout;
@@ -99,6 +109,7 @@
     if (S.tab === 'profiles') v.innerHTML = viewProfiles();
     else if (S.tab === 'series') v.innerHTML = viewSeries();
     else if (S.tab === 'shifts') v.innerHTML = viewShifts();
+    else if (S.tab === 'weights') v.innerHTML = viewWeights();
     else if (S.tab === 'company') { v.innerHTML = viewCompany(); companyPreview(); }
     else if (S.tab === 'design') Designer.mount(v, designerCtx);
     else v.innerHTML = viewPairs(S.tab);
@@ -126,7 +137,7 @@
       <div class="card" style="padding:6px 10px"><table class="stack"><thead><tr><th>Şəkil</th><th>Profil</th><th>İngiliscə</th><th>Seriya</th><th>Kod</th><th style="text-align:right">kq/m</th><th>Rezin</th><th></th></tr></thead><tbody>
       ${rows.map((p) => `<tr><td>${imgSrc(p.image) ? `<img class="thumb" src="${esc(imgSrc(p.image))}" alt="" loading="lazy">` : '<span class="nothumb">yoxdur</span>'}</td>
         <td><b>${esc(p.az)}</b></td><td>${esc(p.en)}</td><td>${esc(sName[p.series] || '?')}</td><td>${esc(p.code)}</td>
-        <td class="num">${p.kgPerM != null && p.kgPerM !== '' ? esc(String(p.kgPerM).replace('.', ',')) : '<span class="muted">—</span>'}</td><td>${esc(rName[p.rubber] || '?')}</td>
+        <td class="num">${p.kgPerM != null && p.kgPerM !== '' ? esc(kgStr(p.kgPerM)) : '<span class="muted">—</span>'}${colorKgCount(p) ? `<br><span class="muted" style="font-size:12px">+ ${colorKgCount(p)} rəng</span>` : ''}</td><td>${esc(rName[p.rubber] || '?')}</td>
         <td class="act"><button type="button" data-act="editProfile" data-id="${esc(p.id)}">Redaktə</button> <button type="button" class="danger" data-act="delProfile" data-id="${esc(p.id)}">Sil</button></td></tr>`).join('')
       || '<tr><td colspan="8" class="muted">Heç nə tapılmadı.</td></tr>'}
       </tbody></table></div>`;
@@ -136,26 +147,34 @@
   function openProfile(id) {
     const d = S.data;
     const src = d.profiles.find((p) => p.id === id);
-    P = src ? { ...src } : { id: uid('p'), series: S.filter || d.series[0]?.id, az: '', en: '', code: '-----', kgPerM: null, rubber: (d.rubbers.find((r) => r.id === 'r1') || d.rubbers[0] || {}).id, image: '' };
+    P = src ? { ...src, kgByColor: { ...(src.kgByColor || {}) } } : { id: uid('p'), series: S.filter || d.series[0]?.id, az: '', en: '', code: '-----', kgPerM: null, rubber: (d.rubbers.find((r) => r.id === 'r1') || d.rubbers[0] || {}).id, image: '' };
     P._new = !src;
     $('dlgTitle').textContent = src ? 'Profili redaktə et' : 'Yeni profil';
     $('pSeries').innerHTML = d.series.map((s) => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
     $('pRubber').innerHTML = d.rubbers.map((r) => `<option value="${esc(r.id)}">${esc(r.az)} — ${esc(r.en)}</option>`).join('');
     $('pSeries').value = P.series; $('pRubber').value = P.rubber;
-    $('pAz').value = P.az; $('pEn').value = P.en; $('pCode').value = P.code; $('pKg').value = P.kgPerM ?? '';
+    $('pAz').value = P.az; $('pEn').value = P.en; $('pCode').value = P.code; $('pKg').value = kgStr(P.kgPerM); $('pKg').classList.remove('bad');
+    $('pKgColors').innerHTML = d.bodyColors.map((b) => `<div><label for="pKgC-${esc(b.id)}">${esc(b.az || '(adsız)')}</label><input id="pKgC-${esc(b.id)}" class="kgin" data-cid="${esc(b.id)}" type="text" inputmode="decimal" autocomplete="off" value="${esc(kgStr(P.kgByColor?.[b.id]))}"></div>`).join('');
     msg($('dlgMsg'), '');
     $('dlg').showModal(); dlgPreview();
   }
   function readDlg() {
     P.series = $('pSeries').value; P.rubber = $('pRubber').value; P.az = $('pAz').value.trim(); P.en = $('pEn').value.trim(); P.code = $('pCode').value.trim();
-    const k = String($('pKg').value).replace(',', '.').trim(); P.kgPerM = k === '' ? null : Number(k);
+    P.kgPerM = parseKg($('pKg').value); $('pKg').classList.toggle('bad', Number.isNaN(P.kgPerM));
+    const by = {}; P._bad = Number.isNaN(P.kgPerM);
+    const ph = Number.isNaN(P.kgPerM) ? '' : kgStr(P.kgPerM);
+    $('pKgColors').querySelectorAll('input[data-cid]').forEach((el) => {
+      const k = parseKg(el.value); el.classList.toggle('bad', Number.isNaN(k)); el.placeholder = ph;
+      if (Number.isNaN(k)) P._bad = true; else if (k != null) by[el.dataset.cid] = k;
+    });
+    if (Object.keys(by).length) P.kgByColor = by; else delete P.kgByColor;
   }
   function dlgPreview() {
     readDlg();
     const has = !!imgSrc(P.image);
     $('pImg').classList.toggle('hidden', !has); $('pNoImg').classList.toggle('hidden', has); $('pImgDel').disabled = !P.image;
     if (has) $('pImg').src = imgSrc(P.image);
-    const { _new, ...clean } = P;
+    const { _new, _bad, ...clean } = P;
     miniPreview($('dlgPv'), { ...S.data, profiles: [clean] }, clean.id);
   }
   function miniPreview(box, data, profileId) {
@@ -165,6 +184,37 @@
     const lab = box.firstElementChild; E.fitAll(lab);
     const k = box.parentElement.clientWidth ? (box.parentElement.clientWidth - 24) / lab.offsetWidth : 1;
     lab.style.transform = `scale(${k})`; box.style.height = lab.offsetHeight * k + 'px';
+  }
+
+  /* ---------- Weight per body colour ---------- */
+  function viewWeights() {
+    const d = S.data, q = S.q.trim().toLocaleLowerCase('az'), C = d.bodyColors;
+    const rows = d.profiles.filter((p) => (!S.filter || p.series === S.filter) && (!q || `${p.az} ${p.en} ${p.code}`.toLocaleLowerCase('az').includes(q)));
+    const cell = (p, cid) => { const v = cid ? p.kgByColor?.[cid] : p.kgPerM;
+      return `<td class="c"><input class="kgin" type="text" inputmode="decimal" autocomplete="off" data-pid="${esc(p.id)}" data-cid="${esc(cid)}" value="${esc(kgStr(v))}"${cid ? ` placeholder="${esc(kgStr(p.kgPerM))}"` : ''} aria-label="${esc(p.az)} — ${esc(cid ? (C.find((b) => b.id === cid) || {}).az : 'standart')}"></td>`; };
+    return `<p class="muted">Brüt çəki = kq/m × ümumi uzunluq. Operator hansı gövdə rəngini seçsə, o rəngin çəkisi götürülür; rəng xanası boşdursa, standart çəki istifadə olunur (boz rəqəm). Rəqəmləri burada yazın və ya dəyişin, sonra “Yayımla”. Yeni rəng “Gövdə rəngləri” bölməsində əlavə olunur.</p>
+      <div class="tools">
+      <select id="fSeries" aria-label="Seriya filtri"><option value="">Bütün seriyalar (${d.profiles.length})</option>${d.series.map((s) => `<option value="${esc(s.id)}"${s.id === S.filter ? ' selected' : ''}>${esc(s.name)}</option>`).join('')}</select>
+      <input id="fQ" type="search" placeholder="Axtar: ad, kod…" value="${esc(S.q)}" aria-label="Axtar"></div>
+      <div class="card wscroll" style="padding:6px 10px"><table class="list" id="wTable"><thead><tr><th>Profil</th><th class="c">Standart</th>${C.map((b) => `<th class="c">${esc(b.az || '(adsız)')}</th>`).join('')}</tr></thead><tbody>
+      ${rows.map((p) => `<tr><td><b>${esc(p.az)}</b></td>${cell(p, '')}${C.map((b) => cell(p, b.id)).join('')}</tr>`).join('')
+      || `<tr><td colspan="${C.length + 2}" class="muted">Heç nə tapılmadı.</td></tr>`}
+      </tbody></table></div><p class="muted">kq/m. Ondalıq üçün vergül və ya nöqtə yazmaq olar.</p>`;
+  }
+  function onKgInput(t) {
+    const p = S.data.profiles.find((x) => x.id === t.dataset.pid); if (!p) return;
+    const k = parseKg(t.value), cid = t.dataset.cid;
+    t.classList.toggle('bad', Number.isNaN(k));
+    if (Number.isNaN(k)) return;
+    if (!cid) {
+      p.kgPerM = k;
+      t.closest('tr').querySelectorAll('input[data-cid]:not([data-cid=""])').forEach((el) => { el.placeholder = kgStr(k); });
+    } else {
+      const by = { ...(p.kgByColor || {}) };
+      if (k == null) delete by[cid]; else by[cid] = k;
+      if (Object.keys(by).length) p.kgByColor = by; else delete p.kgByColor;
+    }
+    status();
   }
 
   /* ---------- Series ---------- */
@@ -237,6 +287,7 @@
   $('view').addEventListener('input', (e) => {
     const t = e.target;
     if (t.id === 'fQ') { S.q = t.value; const pos = t.selectionStart; render(); const f = $('fQ'); f.focus(); f.setSelectionRange(pos, pos); return; }
+    if (t.classList.contains('kgin') && t.dataset.pid) { onKgInput(t); return; }
     if (t.dataset.bind) {
       let v = t.type === 'checkbox' ? t.checked : t.value;
       if (t.type === 'number') v = t.value === '' ? null : Number(t.value);
@@ -258,11 +309,18 @@
         const l = d[list], j = a === 'up' ? i - 1 : i + 1; [l[i], l[j]] = [l[j], l[i]]; render();
       } else if (a === 'del') {
         const l = d[list]; const name = typeof l[i] === 'string' ? l[i] : (l[i].az || l[i].name);
-        if (confirm(`“${name}” silinsin?`)) { l.splice(i, 1); render(); }
+        const cid = list === 'bodyColors' ? l[i].id : null;
+        const nKg = cid ? d.profiles.filter((p) => p.kgByColor && p.kgByColor[cid] != null).length : 0;
+        if (confirm(`“${name}” silinsin?` + (nKg ? `\n${nKg} profilin bu rəng üçün yazılmış çəkisi də silinəcək.` : ''))) {
+          l.splice(i, 1);
+          if (cid) for (const p of d.profiles) if (p.kgByColor && cid in p.kgByColor) { delete p.kgByColor[cid]; if (!Object.keys(p.kgByColor).length) delete p.kgByColor; }
+          render();
+        }
       } else if (a === 'add') {
         if (list === 'series') d.series.push({ id: uid('s'), name: 'YENİ SERİYA' });
         else if (list === 'shifts') d.shifts.push('');
         else if (list === 'rubbers') d.rubbers.push({ id: uid('r'), az: '', en: '' });
+        else if (list === 'bodyColors') d.bodyColors.push({ id: uid('c'), az: '', en: '' });
         else d[list].push({ az: '', en: '' });
         render(); const ins = $('view').querySelectorAll('tbody tr:last-child input'); if (ins[0]) ins[0].focus();
       } else if (a === 'upLogo' || a === 'upQr') {
@@ -274,7 +332,7 @@
   });
 
   // dialog
-  ['pSeries', 'pRubber', 'pAz', 'pEn', 'pCode', 'pKg'].forEach((id) => $(id).addEventListener('input', dlgPreview));
+  ['pSeries', 'pRubber', 'pAz', 'pEn', 'pCode', 'pKg', 'pKgColors'].forEach((id) => $(id).addEventListener('input', dlgPreview));
   $('pImgBtn').addEventListener('click', () => $('pImgFile').click());
   $('pImgFile').addEventListener('change', async (e) => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;
@@ -285,8 +343,8 @@
   $('dlgForm').addEventListener('submit', (e) => {
     readDlg();
     if (!P.az) { e.preventDefault(); msg($('dlgMsg'), 'Profilin adını yazın.'); return; }
-    if (P.kgPerM != null && !(P.kgPerM >= 0)) { e.preventDefault(); msg($('dlgMsg'), 'Çəki düzgün deyil.'); return; }
-    const { _new, ...clean } = P;
+    if (P._bad) { e.preventDefault(); msg($('dlgMsg'), 'Çəki düzgün deyil — yalnız rəqəm yazın (məs. 1,38).'); return; }
+    const { _new, _bad, ...clean } = P;
     const idx = S.data.profiles.findIndex((x) => x.id === clean.id);
     if (idx >= 0) S.data.profiles[idx] = clean; else S.data.profiles.push(clean);
     render();

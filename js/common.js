@@ -25,6 +25,11 @@
   const fmtLen = (n) => (Number.isFinite(n) ? n.toFixed(1) + 'm' : '');
   const fmtTotal = (n) => (Number.isFinite(n) && n ? Math.round(n) + 'm' : '');
 
+  /* kg/m of a profile in a body colour: the colour's own value if set, else the standard one. */
+  function kgPerM(p, colorId) {
+    const c = p && p.kgByColor && colorId != null ? p.kgByColor[colorId] : null;
+    return c != null && c !== '' ? c : p ? p.kgPerM : null;
+  }
   function findByAz(list, az) { return (list || []).find((x) => x.az === az) || { az: az || '', en: '' }; }
 
   /* Builds the values printed on the label from the operator's choices. */
@@ -37,8 +42,9 @@
     const li = findByAz(data.laminations, st.lamIn);
     const len = Number(st.length);
     const total = len * Number(st.pieces);
-    const kg = Number(p.kgPerM);
-    const hasKg = p.kgPerM != null && p.kgPerM !== '' && Number.isFinite(kg) && kg > 0;
+    const kgSrc = kgPerM(p, body.id);
+    const kg = Number(kgSrc);
+    const hasKg = kgSrc != null && kgSrc !== '' && Number.isFinite(kg) && kg > 0;
     const wRaw = hasKg && total > 0 ? kg * total : null;
     const date = st.date || new Date();
     const co = data.company || {};
@@ -58,5 +64,5 @@
     };
   }
 
-  global.Etiket = { esc, loadData, safeSrc, labelValues, fmtDate }; // layout.js adds labelHTML, fitAll, …
+  global.Etiket = { esc, loadData, safeSrc, labelValues, fmtDate, kgPerM }; // layout.js adds labelHTML, fitAll, …
 })(window);
