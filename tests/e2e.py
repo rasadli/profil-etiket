@@ -45,11 +45,45 @@ def t_print(browser, url, gh=None, size=(100, 76), copies=3):
     ctx.close()
 
 
+@check("operator number fields accept only numbers")
+def t_numeric(browser, url):
+    ctx, page, errors = operator_page(browser, url, None, scale=1)
+    set_operator(page, "LEYSAN", "QAPI QANAD (E7L)")
+    for sel, mode in (("#length", "decimal"), ("#pieces", "numeric"), ("#copies", "numeric")):
+        assert page.get_attribute(sel, "inputmode") == mode, sel
+    # typed key by key, like a phone keyboard
+    cases = [("#length", "6a,5e.7x", "6.57"), ("#length", "-1+2,25", "12.25"), ("#length", "abc", ""),
+             ("#pieces", "1e2-x5", "125"), ("#pieces", "4.5", "45"), ("#copies", "x3y", "3"), ("#copies", "１2", "2")]
+    for sel, typed, want in cases:
+        page.fill(sel, "")
+        page.type(sel, typed)
+        got = page.input_value(sel)
+        assert got == want, (sel, typed, got, want)
+    # pasted text is cleaned too
+    page.fill("#pieces", "")
+    page.evaluate("""() => { const el = document.getElementById('pieces'); el.focus();
+        document.execCommand('insertText', false, '12 ədəd'); }""")
+    assert page.input_value("#pieces") == "12", page.input_value("#pieces")
+    # the preview uses the cleaned value
+    page.fill("#length", ""); page.type("#length", "6,5m")
+    page.fill("#pieces", ""); page.type("#pieces", "4")
+    assert page.input_value("#length") == "6.5"
+    assert "26" in page.text_content("#sTotal"), page.text_content("#sTotal")
+    # letters in the print count can't get through; an empty count shows the message
+    page.fill("#copies", ""); page.type("#copies", "abc")
+    page.evaluate("window.print = () => {}")
+    page.click("#printBtn")
+    assert page.locator("#printMsg").is_visible()
+    assert not errors, errors
+    ctx.close()
+
+
 def main():
     data_text = open(os.path.join(ROOT, "data", "data.json"), encoding="utf-8").read()
     with server() as url, sync_playwright() as pw:
         b = pw.chromium.launch()
         t_print(b, url)
+        t_numeric(b, url)
         for name, fn in TESTS:
             fn(b, url, MockGitHub(data_text))
         b.close()
