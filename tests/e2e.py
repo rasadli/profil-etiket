@@ -78,12 +78,77 @@ def t_numeric(browser, url):
     ctx.close()
 
 
+def touch_page(browser, url, **kw):
+    ctx = browser.new_context(has_touch=True, **kw)
+    page = ctx.new_page()
+    page.clock.set_fixed_time(FIXED_TIME)
+    errors = attach(page, None)
+    page.goto(url + "/index.html")
+    page.wait_for_selector("#pv .label")
+    return ctx, page, errors
+
+
+@check("touch monitor on a PC: on-page number pad")
+def t_numpad(browser, url):
+    ctx, page, errors = touch_page(browser, url, viewport={"width": 1280, "height": 800})
+    pad, K = page.locator("#numpad"), lambda k: page.tap(f'#numpad button[data-k="{k}"]')
+    assert not pad.is_visible()
+    # touching a number field opens the pad; the system keyboard is kept closed
+    page.tap("#length")
+    assert pad.is_visible() and page.get_attribute("#length", "inputmode") == "none"
+    assert "Uzunluq" in page.text_content("#numpad .np-name")
+    for k in "6.5": K(k)                      # first key replaces the old value
+    assert page.input_value("#length") == "6.5"
+    K("."); assert page.input_value("#length") == "6.5"   # only one decimal point
+    K("del"); K("del"); K("."); K("2"); K("5")
+    assert page.input_value("#length") == "6.25"
+    assert page.text_content("#numpad .np-val") == "6.25"
+    # another field: the pad follows it; no decimal point for whole numbers
+    page.tap("#pieces")
+    assert "ədəd" in page.text_content("#numpad .np-name")
+    assert page.locator('#numpad button[data-k="."]').is_disabled()
+    K("1"); K("2")
+    assert page.input_value("#pieces") == "12"
+    assert "75" in page.text_content("#sTotal"), page.text_content("#sTotal")   # 6.25 x 12
+    K("ok")
+    assert not pad.is_visible() and page.get_attribute("#pieces", "inputmode") == "numeric"
+    # print count with the pad, then print
+    page.tap("#copies"); K("clear"); K("2"); K("ok")
+    page.evaluate("window.print = () => {}")
+    page.tap("#printBtn")
+    page.wait_for_function("document.querySelectorAll('#printArea .label').length === 2")
+    # the ⌨ button opens it with a mouse too; tapping elsewhere closes it
+    page.click('.np-field:has(#pieces) .np-btn')
+    assert pad.is_visible() and "ədəd" in page.text_content("#numpad .np-name")
+    page.tap("header.top", position={"x": 5, "y": 5})
+    assert not pad.is_visible()
+    # the pad is never printed
+    page.tap("#length"); page.emulate_media(media="print")
+    assert not pad.is_visible(); page.emulate_media(media="screen")
+    assert not errors, errors
+    ctx.close()
+
+
+@check("phone: own number keyboard, no on-page pad")
+def t_numpad_phone(browser, url):
+    ua = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36"
+    ctx, page, errors = touch_page(browser, url, viewport={"width": 390, "height": 844}, is_mobile=True, user_agent=ua)
+    page.tap("#length")
+    assert not page.locator("#numpad").is_visible()
+    assert page.get_attribute("#length", "inputmode") == "decimal"
+    assert not page.locator(".np-btn").first.is_visible()
+    assert not errors, errors
+    ctx.close()
+
+
 def main():
     data_text = open(os.path.join(ROOT, "data", "data.json"), encoding="utf-8").read()
     with server() as url, sync_playwright() as pw:
         b = pw.chromium.launch()
         t_print(b, url)
         t_numeric(b, url)
+        t_numpad(b, url)
+        t_numpad_phone(b, url)
         for name, fn in TESTS:
             fn(b, url, MockGitHub(data_text))
         b.close()
