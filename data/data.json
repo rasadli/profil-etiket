@@ -1,5 +1,5 @@
 {
- "version": 24,
+ "version": 25,
  "company": {
   "madeIn": "Made in Azerbaijan",
   "phone": "+994505554141",
@@ -278,9 +278,9 @@
    "az": "ŞTAPİK 20MM (E7T)",
    "en": "20 MM GLAZING BEAD",
    "code": "-----",
-   "kgPerM": null,
+   "kgPerM": 0.26,
    "rubber": "r0",
-   "image": ""
+   "image": "images/profiles/p19-mxiyfdpt.jpg"
   },
   {
    "id": "p20",
@@ -376,7 +376,7 @@
   {
    "id": "p27",
    "series": "s5",
-   "az": "PƏNCƏRƏ QANAD (E6)",
+   "az": "PƏNCƏRƏ QANAD ( Z40 )",
    "en": "WINDOW SASH",
    "code": "-----",
    "kgPerM": 1.195,
@@ -389,7 +389,7 @@
   {
    "id": "p28",
    "series": "s5",
-   "az": "QAPI QANAD (E6)",
+   "az": "QAPI QANAD ( Z80 )",
    "en": "DOOR SASH",
    "code": "-----",
    "kgPerM": 1.52,
@@ -464,7 +464,7 @@
   {
    "id": "p34",
    "series": "s7",
-   "az": "ORTA BAĞLANTI (B6)",
+   "az": "ORTA BAĞLANTI ( T )",
    "en": "MULLION",
    "code": "-----",
    "kgPerM": 1.07,
@@ -477,7 +477,7 @@
   {
    "id": "p35",
    "series": "s7",
-   "az": "PƏNCƏRƏ QANAD (B6)",
+   "az": "PƏNCƏRƏ QANAD ( Z40 )",
    "en": "WINDOW SASH",
    "code": "-----",
    "kgPerM": 1.07,
@@ -490,7 +490,7 @@
   {
    "id": "p36",
    "series": "s7",
-   "az": "QAPI QANAD (B6)",
+   "az": "QAPI QANAD ( Z80 )",
    "en": "DOOR SASH",
    "code": "-----",
    "kgPerM": 1.31,
@@ -503,7 +503,7 @@
   {
    "id": "p37",
    "series": "s6",
-   "az": "ÇƏRÇİVƏ (Pr6)",
+   "az": "ÇƏRÇİVƏ ( L )",
    "en": "FRAME",
    "code": "-----",
    "kgPerM": 0.95,
@@ -516,7 +516,7 @@
   {
    "id": "p38",
    "series": "s6",
-   "az": "ORTA BAĞLANTI (Pr6)",
+   "az": "ORTA BAĞLANTI ( T )",
    "en": "MULLION",
    "code": "-----",
    "kgPerM": 1.1,
@@ -529,7 +529,7 @@
   {
    "id": "p39",
    "series": "s6",
-   "az": "PƏNCƏRƏ QANAD (Pr6)",
+   "az": "PƏNCƏRƏ QANAD ( Z40 )",
    "en": "WINDOW SASH",
    "code": "-----",
    "kgPerM": 1.11,
@@ -542,7 +542,7 @@
   {
    "id": "p40",
    "series": "s6",
-   "az": "QAPI QANAD (Pr6)",
+   "az": "QAPI QANAD ( Z80 )",
    "en": "DOOR SASH",
    "code": "-----",
    "kgPerM": 1.41,
@@ -1644,5 +1644,5 @@
    }
   ]
  },
- "updatedAt": "2026-12-11T12:08:27.909Z"
+ "updatedAt": "2026-12-11T12:21:20.457Z"
 }
