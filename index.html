@@ -44,8 +44,8 @@
       <div><label class="f" for="lamIn">Üzləmə — iç</label><select id="lamIn"></select></div>
     </div>
     <div class="row2">
-      <div><label class="f" for="length">Uzunluq (m)</label><input id="length" type="number" step="0.1" min="0" inputmode="decimal"></div>
-      <div><label class="f" for="pieces">Bağlamada ədəd</label><input id="pieces" type="number" step="1" min="1" inputmode="numeric"></div>
+      <div><label class="f" for="length">Uzunluq (m)</label><input id="length" type="text" inputmode="decimal" pattern="[0-9]*[.,]?[0-9]*" maxlength="7" autocomplete="off" enterkeyhint="done"></div>
+      <div><label class="f" for="pieces">Bağlamada ədəd</label><input id="pieces" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" enterkeyhint="done"></div>
     </div>
     <div><label class="f" for="shift">Növbə</label><select id="shift"></select></div>
     <div class="sum">
@@ -55,7 +55,7 @@
     </div>
     <div id="warn" class="msg warn hidden"></div>
     <div class="printrow">
-      <div><label class="f" for="copies">Çap sayı</label><input id="copies" type="number" min="0" max="500" step="1" value="0" inputmode="numeric"></div>
+      <div><label class="f" for="copies">Çap sayı</label><input id="copies" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" value="0" autocomplete="off" enterkeyhint="go"></div>
       <button type="submit" class="pri" id="printBtn">Çap et</button>
     </div>
     <div id="printMsg" class="msg err hidden" role="alert"></div>

@@ -96,6 +96,28 @@
 
   window.addEventListener('afterprint', () => { $('printArea').innerHTML = ''; $('copies').value = 0; });
 
+  // Number fields are type="text" so the value can be cleaned: only digits stay
+  // (and in the length field one decimal point; a comma becomes a point).
+  // Registered before the render listeners, so the preview always sees the clean value.
+  function digitsOnly(el, decimals) {
+    el.addEventListener('input', () => {
+      const v = el.value;
+      let t = v.replace(/,/g, '.').replace(decimals ? /[^0-9.]/g : /[^0-9]/g, '');
+      if (decimals) {
+        const i = t.indexOf('.');
+        if (i >= 0) t = t.slice(0, i + 1) + t.slice(i + 1).replace(/\./g, '').slice(0, decimals);
+      }
+      if (t === v) return;
+      const pos = el.selectionStart == null ? t.length
+        : Math.max(0, el.selectionStart - (v.length - t.length));
+      el.value = t;
+      try { el.setSelectionRange(pos, pos); } catch { /* ignore */ }
+    });
+  }
+  digitsOnly($('length'), 3);
+  digitsOnly($('pieces'), 0);
+  digitsOnly($('copies'), 0);
+
   $('series').addEventListener('change', () => { fillProfiles(null); render(); });
   ['profile', 'body', 'lamOut', 'lamIn', 'shift'].forEach((id) => $(id).addEventListener('change', render));
   ['length', 'pieces'].forEach((id) => $(id).addEventListener('input', render));
