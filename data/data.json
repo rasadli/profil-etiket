@@ -1,5 +1,5 @@
 {
- "version": 25,
+ "version": 26,
  "company": {
   "madeIn": "Made in Azerbaijan",
   "phone": "+994505554141",
@@ -676,6 +676,16 @@
    "kgPerM": null,
    "rubber": "r0",
    "image": ""
+  },
+  {
+   "id": "pmxiygcypn7gi",
+   "series": "s3",
+   "az": "ŞTAPİK 24MM",
+   "en": "24 MM GLAZING BEAD",
+   "code": "-----",
+   "kgPerM": 0.24,
+   "rubber": "r0",
+   "image": "images/profiles/pmxiygcypn7gi-mxiyhmzc.jpg"
   }
  ],
  "bodyColors": [
@@ -1644,5 +1654,5 @@
    }
   ]
  },
- "updatedAt": "2026-12-11T12:21:20.457Z"
+ "updatedAt": "2026-12-11T12:22:43.839Z"
 }
