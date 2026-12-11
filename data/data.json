@@ -1,5 +1,5 @@
 {
- "version": 23,
+ "version": 24,
  "company": {
   "madeIn": "Made in Azerbaijan",
   "phone": "+994505554141",
@@ -154,7 +154,7 @@
   {
    "id": "p09",
    "series": "s1",
-   "az": "ÇƏRÇİVƏ L",
+   "az": "ÇƏRÇİVƏ ( L )",
    "en": "FRAME",
    "code": "-----",
    "kgPerM": 1.49,
@@ -1644,5 +1644,5 @@
    }
   ]
  },
- "updatedAt": "2026-12-11T12:07:20.127Z"
+ "updatedAt": "2026-12-11T12:08:27.909Z"
 }
