@@ -41,6 +41,21 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
 /* ---------- Print: only the labels, one per page ---------- */
 #printArea{display:none}
+/* On-page number pad (js/numpad.js) for touch monitors without an on-screen keyboard */
+.np-field{display:flex;gap:6px}.np-field input{flex:1}
+.np-btn{flex:none;width:48px;padding:0;font-size:22px;font-weight:400;color:var(--mute)}
+.np-mobile .np-btn{display:none}
+input.np-cur{outline:3px solid var(--accent);outline-offset:1px}
+.numpad{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:50;width:min(420px,100%);background:var(--panel);
+  border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;box-shadow:0 -8px 30px rgb(0 0 0/.25);padding:12px 12px max(12px,env(safe-area-inset-bottom));touch-action:manipulation;user-select:none}
+.numpad.hidden{display:none}
+.np-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:0 4px 10px}
+.np-name{color:var(--mute);font-size:14px}.np-val{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.np-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.np-keys button{min-height:64px;font-size:26px;padding:0}
+.np-keys button:disabled{opacity:.3;cursor:default}
+.np-keys .np-wide{font-size:18px}.np-keys .np-wide:last-child{grid-column:span 2}
+body.np-open{padding-bottom:440px}
 @media print{
   body{background:#fff}
   body>*:not(#printArea){display:none!important}
