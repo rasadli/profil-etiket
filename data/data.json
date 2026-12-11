@@ -1,5 +1,5 @@
 {
- "version": 22,
+ "version": 23,
  "company": {
   "madeIn": "Made in Azerbaijan",
   "phone": "+994505554141",
@@ -50,112 +50,145 @@
   {
    "id": "p01",
    "series": "s2",
-   "az": "ÇƏRÇİVƏ (E7L)",
+   "az": "ÇƏRÇİVƏ ( L )",
    "en": "FRAME",
    "code": "-----",
    "kgPerM": 1.38,
    "rubber": "r1",
-   "image": "images/profiles/p01.jpg"
+   "image": "images/profiles/p01.jpg",
+   "kgByColor": {
+    "c1": 1.38
+   }
   },
   {
    "id": "p02",
    "series": "s2",
-   "az": "ORTA BAĞLANTI (E7L)",
+   "az": "ORTA BAĞLANTI ( T )",
    "en": "MULLION",
    "code": "-----",
    "kgPerM": 1.565,
    "rubber": "r1",
-   "image": "images/profiles/p02.jpg"
+   "image": "images/profiles/p02.jpg",
+   "kgByColor": {
+    "c1": 1.565
+   }
   },
   {
    "id": "p03",
    "series": "s2",
-   "az": "PƏNCƏRƏ QANAD (E7L)",
+   "az": "PƏNCƏRƏ QANAD ( Z40 )",
    "en": "WINDOW SASH",
    "code": "-----",
    "kgPerM": 1.53,
    "rubber": "r1",
-   "image": "images/profiles/p03.jpg"
+   "image": "images/profiles/p03.jpg",
+   "kgByColor": {
+    "c1": 1.53
+   }
   },
   {
    "id": "p04",
    "series": "s2",
-   "az": "QAPI QANAD (E7L)",
+   "az": "QAPI QANAD ( Z80 )",
    "en": "DOOR SASH",
    "code": "-----",
    "kgPerM": 1.83,
    "rubber": "r1",
-   "image": "images/profiles/p04.jpg"
+   "image": "images/profiles/p04.jpg",
+   "kgByColor": {
+    "c1": 1.83
+   }
   },
   {
    "id": "p05",
    "series": "s2",
-   "az": "ÇÖL QAPI QANAD (E7L)",
+   "az": "ÇÖL QAPI QANAD ( T80 )",
    "en": "EXTERIOR DOOR SASH",
    "code": "-----",
    "kgPerM": 1.83,
    "rubber": "r1",
-   "image": "images/profiles/p05.jpg"
+   "image": "images/profiles/p05.jpg",
+   "kgByColor": {
+    "c1": 1.83
+   }
   },
   {
    "id": "p06",
    "series": "s2",
-   "az": "ŞTAPİK 20MM (E7L)",
+   "az": "ŞTAPİK 20MM",
    "en": "20 MM GLAZING BEAD",
    "code": "-----",
    "kgPerM": 0.265,
    "rubber": "r0",
-   "image": "images/profiles/p06-mxiro2yd.jpg"
+   "image": "images/profiles/p06-mxiro2yd.jpg",
+   "kgByColor": {
+    "c1": 0.265
+   }
   },
   {
    "id": "p07",
    "series": "s2",
-   "az": "ŞTAPİK 24MM (E7L)",
+   "az": "ŞTAPİK 24MM",
    "en": "24 MM GLAZING BEAD",
    "code": "-----",
    "kgPerM": 0.27,
    "rubber": "r0",
-   "image": "images/profiles/p07-mxiroa4u.jpg"
+   "image": "images/profiles/p07-mxiroa4u.jpg",
+   "kgByColor": {
+    "c1": 0.27
+   }
   },
   {
    "id": "p08",
    "series": "s2",
-   "az": "ŞTAPİK 30MM (E7L)",
+   "az": "ŞTAPİK 30MM",
    "en": "30 MM GLAZING BEAD",
    "code": "-----",
    "kgPerM": 0.245,
    "rubber": "r0",
-   "image": "images/profiles/p08-mxirof3g.jpg"
+   "image": "images/profiles/p08-mxirof3g.jpg",
+   "kgByColor": {
+    "c1": 0.245
+   }
   },
   {
    "id": "p09",
    "series": "s1",
-   "az": "ÇƏRÇİVƏ (P7)",
+   "az": "ÇƏRÇİVƏ L",
    "en": "FRAME",
    "code": "-----",
    "kgPerM": 1.49,
    "rubber": "r1",
-   "image": "images/profiles/p09.jpg"
+   "image": "images/profiles/p09.jpg",
+   "kgByColor": {
+    "c1": 1.49
+   }
   },
   {
    "id": "p10",
    "series": "s1",
-   "az": "ORTA BAĞLANTI (P7)",
+   "az": "ORTA BAĞLANTI ( T )",
    "en": "MULLION",
    "code": "-----",
    "kgPerM": 1.56,
    "rubber": "r1",
-   "image": "images/profiles/p10.jpg"
+   "image": "images/profiles/p10.jpg",
+   "kgByColor": {
+    "c1": 1.56
+   }
   },
   {
    "id": "p11",
    "series": "s1",
-   "az": "PƏNCƏRƏ QANAD (P7)",
+   "az": "PƏNCƏRƏ QANAD ( Z40 )",
    "en": "WINDOW SASH",
    "code": "-----",
    "kgPerM": 1.53,
    "rubber": "r1",
-   "image": "images/profiles/p11.jpg"
+   "image": "images/profiles/p11.jpg",
+   "kgByColor": {
+    "c1": 1.53
+   }
   },
   {
    "id": "p12",
@@ -165,17 +198,23 @@
    "code": "-----",
    "kgPerM": 1.57,
    "rubber": "r1",
-   "image": ""
+   "image": "",
+   "kgByColor": {
+    "c1": 1.57
+   }
   },
   {
    "id": "p13",
    "series": "s1",
-   "az": "QAPI QANAD (P7)",
+   "az": "QAPI QANAD ( Z80 )",
    "en": "DOOR SASH",
    "code": "-----",
    "kgPerM": 1.92,
    "rubber": "r1",
-   "image": "images/profiles/p13.jpg"
+   "image": "images/profiles/p13.jpg",
+   "kgByColor": {
+    "c1": 1.92
+   }
   },
   {
    "id": "p14",
@@ -185,7 +224,10 @@
    "code": "-----",
    "kgPerM": 0.195,
    "rubber": "r0",
-   "image": "images/profiles/p14-mxirnak4.jpg"
+   "image": "images/profiles/p14-mxirnak4.jpg",
+   "kgByColor": {
+    "c1": 0.195
+   }
   },
   {
    "id": "p15",
@@ -195,7 +237,10 @@
    "code": "-----",
    "kgPerM": 1.24,
    "rubber": "r1",
-   "image": ""
+   "image": "",
+   "kgByColor": {
+    "c1": 1.24
+   }
   },
   {
    "id": "p16",
@@ -240,72 +285,93 @@
   {
    "id": "p20",
    "series": "s4",
-   "az": "ÇƏRÇİVƏ (P6)",
+   "az": "ÇƏRÇİVƏ ( L )",
    "en": "FRAME",
    "code": "-----",
    "kgPerM": 1.265,
    "rubber": "r1",
-   "image": "images/profiles/p20.jpg"
+   "image": "images/profiles/p20.jpg",
+   "kgByColor": {
+    "c1": 1.265
+   }
   },
   {
    "id": "p21",
    "series": "s4",
-   "az": "ORTA BAĞLANTI (P6)",
+   "az": "ORTA BAĞLANTI ( T )",
    "en": "MULLION",
    "code": "-----",
    "kgPerM": 1.41,
    "rubber": "r1",
-   "image": "images/profiles/p21.jpg"
+   "image": "images/profiles/p21.jpg",
+   "kgByColor": {
+    "c1": 1.41
+   }
   },
   {
    "id": "p22",
    "series": "s4",
-   "az": "PƏNCƏRƏ QANAD (P6)",
+   "az": "PƏNCƏRƏ QANAD ( Z40 )",
    "en": "WINDOW SASH",
    "code": "-----",
    "kgPerM": 1.41,
    "rubber": "r1",
-   "image": "images/profiles/p22.jpg"
+   "image": "images/profiles/p22.jpg",
+   "kgByColor": {
+    "c1": 1.41
+   }
   },
   {
    "id": "p23",
    "series": "s4",
-   "az": "QAPI QANAD (P6)",
+   "az": "QAPI QANAD ( Z80 )",
    "en": "DOOR SASH",
    "code": "-----",
    "kgPerM": 1.71,
    "rubber": "r1",
-   "image": "images/profiles/p23.jpg"
+   "image": "images/profiles/p23.jpg",
+   "kgByColor": {
+    "c1": 1.71
+   }
   },
   {
    "id": "p24",
    "series": "s4",
-   "az": "ŞTAPİK 24MM (P6)",
+   "az": "ŞTAPİK 24MM",
    "en": "24 MM GLAZING BEAD",
    "code": "-----",
    "kgPerM": 0.215,
    "rubber": "r0",
-   "image": "images/profiles/p24.jpg"
+   "image": "images/profiles/p24.jpg",
+   "kgByColor": {
+    "c1": 0.215
+   }
   },
   {
    "id": "p25",
    "series": "s5",
-   "az": "ÇƏRÇİVƏ (E6)",
+   "az": "ÇƏRÇİVƏ ( L )",
    "en": "FRAME",
    "code": "-----",
    "kgPerM": 1.02,
    "rubber": "r1",
-   "image": "images/profiles/p25.jpg"
+   "image": "images/profiles/p25.jpg",
+   "kgByColor": {
+    "c1": 1.02
+   }
   },
   {
    "id": "p26",
    "series": "s5",
-   "az": "ORTA BAĞLANTI (E6)",
+   "az": "ORTA BAĞLANTI ( T )",
    "en": "MULLION",
    "code": "-----",
    "kgPerM": 1.17,
    "rubber": "r1",
-   "image": "images/profiles/p26.jpg"
+   "image": "images/profiles/p26.jpg",
+   "kgByColor": {
+    "c1": 1.17
+   }
   },
   {
    "id": "p27",
@@ -315,7 +381,10 @@
    "code": "-----",
    "kgPerM": 1.195,
    "rubber": "r1",
-   "image": "images/profiles/p27.jpg"
+   "image": "images/profiles/p27.jpg",
+   "kgByColor": {
+    "c1": 1.195
+   }
   },
   {
    "id": "p28",
@@ -325,7 +394,10 @@
    "code": "-----",
    "kgPerM": 1.52,
    "rubber": "r1",
-   "image": "images/profiles/p28.jpg"
+   "image": "images/profiles/p28.jpg",
+   "kgByColor": {
+    "c1": 1.52
+   }
   },
   {
    "id": "p29",
@@ -340,42 +412,54 @@
   {
    "id": "p30",
    "series": "s5",
-   "az": "ŞTAPİK 4MM (E6)",
+   "az": "ŞTAPİK 4MM ( TƏK )",
    "en": "4 MM GLAZING BEAD",
    "code": "-----",
    "kgPerM": 0.275,
    "rubber": "r0",
-   "image": "images/profiles/p30.jpg"
+   "image": "images/profiles/p30.jpg",
+   "kgByColor": {
+    "c1": 0.275
+   }
   },
   {
    "id": "p31",
    "series": "s5",
-   "az": "ŞTAPİK DÜZ 20MM (E6)",
+   "az": "ŞTAPİK DÜZ 20MM",
    "en": "20MM FLAT GLAZING BEAD",
    "code": "-----",
    "kgPerM": 0.21,
    "rubber": "r0",
-   "image": "images/profiles/p31.jpg"
+   "image": "images/profiles/p31.jpg",
+   "kgByColor": {
+    "c1": 0.21
+   }
   },
   {
    "id": "p32",
    "series": "s5",
-   "az": "ŞTAPİK DEKOR 20MM (E6)",
+   "az": "ŞTAPİK DEKOR 20MM",
    "en": "20MM DECOR GLAZING BEAD",
    "code": "-----",
    "kgPerM": 0.21,
    "rubber": "r0",
-   "image": "images/profiles/p32.jpg"
+   "image": "images/profiles/p32.jpg",
+   "kgByColor": {
+    "c1": 0.21
+   }
   },
   {
    "id": "p33",
    "series": "s7",
-   "az": "ÇƏRÇİVƏ (B6)",
+   "az": "ÇƏRÇİVƏ ( L )",
    "en": "FRAME",
    "code": "-----",
    "kgPerM": 0.93,
    "rubber": "r2",
-   "image": "images/profiles/p33.jpg"
+   "image": "images/profiles/p33.jpg",
+   "kgByColor": {
+    "c1": 0.93
+   }
   },
   {
    "id": "p34",
@@ -385,7 +469,10 @@
    "code": "-----",
    "kgPerM": 1.07,
    "rubber": "r2",
-   "image": "images/profiles/p34.jpg"
+   "image": "images/profiles/p34.jpg",
+   "kgByColor": {
+    "c1": 1.07
+   }
   },
   {
    "id": "p35",
@@ -395,7 +482,10 @@
    "code": "-----",
    "kgPerM": 1.07,
    "rubber": "r2",
-   "image": "images/profiles/p35.jpg"
+   "image": "images/profiles/p35.jpg",
+   "kgByColor": {
+    "c1": 1.07
+   }
   },
   {
    "id": "p36",
@@ -405,7 +495,10 @@
    "code": "-----",
    "kgPerM": 1.31,
    "rubber": "r2",
-   "image": "images/profiles/p36.jpg"
+   "image": "images/profiles/p36.jpg",
+   "kgByColor": {
+    "c1": 1.31
+   }
   },
   {
    "id": "p37",
@@ -415,7 +508,10 @@
    "code": "-----",
    "kgPerM": 0.95,
    "rubber": "r1",
-   "image": "images/profiles/p37.jpg"
+   "image": "images/profiles/p37.jpg",
+   "kgByColor": {
+    "c1": 0.95
+   }
   },
   {
    "id": "p38",
@@ -425,7 +521,10 @@
    "code": "-----",
    "kgPerM": 1.1,
    "rubber": "r1",
-   "image": "images/profiles/p38.jpg"
+   "image": "images/profiles/p38.jpg",
+   "kgByColor": {
+    "c1": 1.1
+   }
   },
   {
    "id": "p39",
@@ -435,7 +534,10 @@
    "code": "-----",
    "kgPerM": 1.11,
    "rubber": "r1",
-   "image": "images/profiles/p39.jpg"
+   "image": "images/profiles/p39.jpg",
+   "kgByColor": {
+    "c1": 1.11
+   }
   },
   {
    "id": "p40",
@@ -445,7 +547,10 @@
    "code": "-----",
    "kgPerM": 1.41,
    "rubber": "r1",
-   "image": "images/profiles/p40.jpg"
+   "image": "images/profiles/p40.jpg",
+   "kgByColor": {
+    "c1": 1.41
+   }
   },
   {
    "id": "p41",
@@ -455,7 +560,10 @@
    "code": "-----",
    "kgPerM": 0.955,
    "rubber": "r1",
-   "image": "images/profiles/p41-mxhcr9du.jpg"
+   "image": "images/profiles/p41-mxhcr9du.jpg",
+   "kgByColor": {
+    "c1": 0.955
+   }
   },
   {
    "id": "p42",
@@ -465,7 +573,10 @@
    "code": "-----",
    "kgPerM": 1.09,
    "rubber": "r1",
-   "image": ""
+   "image": "",
+   "kgByColor": {
+    "c1": 1.09
+   }
   },
   {
    "id": "p43",
@@ -473,7 +584,7 @@
    "az": "ADAPTER 60 (YP)",
    "en": "CORNER TURNING ADAPTER 60",
    "code": "-----",
-   "kgPerM": null,
+   "kgPerM": 0,
    "rubber": "r1",
    "image": ""
   },
@@ -493,9 +604,12 @@
    "az": "BORU PROFİLİ (YP)",
    "en": "PIPE PROFILE",
    "code": "-----",
-   "kgPerM": 0.83,
+   "kgPerM": 0.85,
    "rubber": "r0",
-   "image": ""
+   "image": "",
+   "kgByColor": {
+    "c1": 0.85
+   }
   },
   {
    "id": "p46",
@@ -505,7 +619,10 @@
    "code": "-----",
    "kgPerM": 0.23,
    "rubber": "r0",
-   "image": ""
+   "image": "",
+   "kgByColor": {
+    "c1": 0.23
+   }
   },
   {
    "id": "p47",
@@ -515,7 +632,10 @@
    "code": "-----",
    "kgPerM": 0.285,
    "rubber": "r0",
-   "image": ""
+   "image": "",
+   "kgByColor": {
+    "c1": 0.285
+   }
   },
   {
    "id": "p48",
@@ -561,19 +681,23 @@
  "bodyColors": [
   {
    "az": "AĞ",
-   "en": "WHITE"
+   "en": "WHITE",
+   "id": "c1"
   },
   {
    "az": "TÜND BOZ",
-   "en": "GRAY"
+   "en": "GRAY",
+   "id": "c2"
   },
   {
    "az": "QƏHVƏYİ",
-   "en": "BROWN"
+   "en": "BROWN",
+   "id": "c3"
   },
   {
    "az": "KARAMEL",
-   "en": "SİENNA BROWN"
+   "en": "SİENNA BROWN",
+   "id": "c4"
   }
  ],
  "laminations": [
@@ -1520,5 +1644,5 @@
    }
   ]
  },
- "updatedAt": "2026-12-11T09:11:50.941Z"
+ "updatedAt": "2026-12-11T12:07:20.127Z"
 }
