@@ -1,5 +1,5 @@
 {
- "version": 28,
+ "version": 29,
  "company": {
   "madeIn": "Made in Azerbaijan",
   "phone": "+994505554141",
@@ -226,7 +226,10 @@
    "rubber": "r0",
    "image": "images/profiles/p14-mxirnak4.jpg",
    "kgByColor": {
-    "c1": 0.195
+    "c1": 0.195,
+    "c2": 0.235,
+    "c3": 0.235,
+    "c4": 0.235
    }
   },
   {
@@ -1654,5 +1657,5 @@
    }
   ]
  },
- "updatedAt": "2026-12-12T04:10:59.133Z"
+ "updatedAt": "2026-12-12T05:23:56.329Z"
 }
