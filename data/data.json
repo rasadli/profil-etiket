@@ -1,5 +1,5 @@
 {
- "version": 30,
+ "version": 31,
  "company": {
   "madeIn": "Made in Azerbaijan",
   "phone": "+994505554141",
@@ -1016,7 +1016,7 @@
        "field": "profileAz"
       },
       "style": {
-       "fs": 2.3,
+       "fs": 2.1,
        "fill": "@hl",
        "wrap": false,
        "va": "middle"
@@ -1031,7 +1031,7 @@
        "field": "profileEn"
       },
       "style": {
-       "fs": 2.3,
+       "fs": 2.1,
        "wrap": false,
        "va": "middle"
       },
@@ -1657,5 +1657,5 @@
    }
   ]
  },
- "updatedAt": "2026-12-12T05:44:57.994Z"
+ "updatedAt": "2026-12-12T07:08:44.332Z"
 }
