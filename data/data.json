@@ -1,5 +1,5 @@
 {
- "version": 36,
+ "version": 37,
  "company": {
   "madeIn": "Made in Azerbaijan",
   "phone": "+994505554141",
@@ -1255,7 +1255,7 @@
        "field": "lamOutEn"
       },
       "style": {
-       "fs": 2.6,
+       "fs": 2.8,
        "lh": 1.05,
        "fit": false
       },
@@ -1285,7 +1285,7 @@
        "field": "lamInEn"
       },
       "style": {
-       "fs": 2.6,
+       "fs": 2.8,
        "lh": 1.05,
        "fit": false
       },
@@ -1673,7 +1673,7 @@
        "field": "lamOutAz"
       },
       "style": {
-       "fs": 2.6,
+       "fs": 2.8,
        "fill": "@hl"
       },
       "rs": 2,
@@ -1700,7 +1700,7 @@
        "field": "lamInAz"
       },
       "style": {
-       "fs": 2.6,
+       "fs": 2.8,
        "fill": "@hl"
       },
       "rs": 2,
@@ -1710,5 +1710,5 @@
    }
   ]
  },
- "updatedAt": "2026-12-14T11:09:13.476Z"
+ "updatedAt": "2026-12-14T11:27:16.598Z"
 }
