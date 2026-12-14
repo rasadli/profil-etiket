@@ -1,5 +1,5 @@
 {
- "version": 32,
+ "version": 33,
  "company": {
   "madeIn": "Made in Azerbaijan",
   "phone": "+994505554141",
@@ -292,7 +292,13 @@
    "code": "-----",
    "kgPerM": 0.26,
    "rubber": "r0",
-   "image": "images/profiles/p19-mxiyfdpt.jpg"
+   "image": "images/profiles/p19-mxiyfdpt.jpg",
+   "kgByColor": {
+    "c1": 0.26,
+    "c2": 0.28,
+    "c3": 0.28,
+    "c4": 0.28
+   }
   },
   {
    "id": "p20",
@@ -706,7 +712,13 @@
    "code": "-----",
    "kgPerM": 0.24,
    "rubber": "r0",
-   "image": "images/profiles/pmxiygcypn7gi-mxiyhmzc.jpg"
+   "image": "images/profiles/pmxiygcypn7gi-mxiyhmzc.jpg",
+   "kgByColor": {
+    "c1": 0.24,
+    "c2": 0.26,
+    "c3": 0.26,
+    "c4": 0.26
+   }
   }
  ],
  "bodyColors": [
@@ -1675,5 +1687,5 @@
    }
   ]
  },
- "updatedAt": "2026-12-14T10:23:07.342Z"
+ "updatedAt": "2026-12-14T10:24:15.790Z"
 }
