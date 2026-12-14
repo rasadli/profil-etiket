@@ -1,5 +1,5 @@
 {
- "version": 33,
+ "version": 34,
  "company": {
   "madeIn": "Made in Azerbaijan",
   "phone": "+994505554141",
@@ -899,33 +899,33 @@
     ],
     "highlight": "#f8cbad",
     "cols": [
-     28.8608,
-     11.7732,
-     1.4086,
-     10.3646,
-     11.7732,
-     11.7732,
-     11.7732,
-     11.7732
+     21.5,
+     13.5,
+     7,
+     10.5,
+     9.5,
+     12.5,
+     13.1122,
+     11.7578
     ],
     "rows": [
+     5,
+     5,
      3.5,
-     3.7981,
-     3.6491,
-     3.6491,
-     3.6491,
-     3.6491,
-     3.6491,
-     3.6491,
-     3.6491,
-     3.6491,
-     3.6491,
-     3.6491,
-     3.6491,
-     3.6491,
-     15.9297,
-     2.0107,
-     2.4227
+     3.5,
+     3.5,
+     3.5,
+     3.5,
+     3,
+     3.5,
+     3,
+     3,
+     3,
+     3.5,
+     3.5,
+     16.3131,
+     1.9896,
+     2.3973
     ],
     "base": {
      "font": "Calibri",
@@ -973,9 +973,12 @@
        "lang": 0
       },
       "style": {
-       "fs": 1.7,
+       "fs": 1.9,
        "wrap": false,
-       "va": "middle"
+       "va": "middle",
+       "bd": {
+        "b": 0
+       }
       }
      },
      {
@@ -987,7 +990,7 @@
        "lang": 1
       },
       "style": {
-       "fs": 1.7,
+       "fs": 1.9,
        "wrap": false,
        "va": "middle"
       }
@@ -1000,7 +1003,7 @@
        "field": "series"
       },
       "style": {
-       "fs": 3.6,
+       "fs": 4.6,
        "fill": "@hl",
        "wrap": false,
        "va": "middle"
@@ -1017,7 +1020,7 @@
        "lang": 0
       },
       "style": {
-       "fs": 1.7,
+       "fs": 1.9,
        "wrap": false,
        "va": "middle"
       },
@@ -1032,7 +1035,7 @@
        "lang": 1
       },
       "style": {
-       "fs": 1.7,
+       "fs": 1.9,
        "wrap": false,
        "va": "middle"
       },
@@ -1046,7 +1049,7 @@
        "field": "profileAz"
       },
       "style": {
-       "fs": 2.1,
+       "fs": 2.4,
        "fill": "@hl",
        "wrap": false,
        "va": "middle"
@@ -1061,7 +1064,7 @@
        "field": "profileEn"
       },
       "style": {
-       "fs": 2.1,
+       "fs": 2.4,
        "wrap": false,
        "va": "middle"
       },
@@ -1076,7 +1079,7 @@
        "lang": 0
       },
       "style": {
-       "fs": 1.7
+       "fs": 1.9
       }
      },
      {
@@ -1088,7 +1091,7 @@
        "lang": 1
       },
       "style": {
-       "fs": 1.7
+       "fs": 1.9
       }
      },
      {
@@ -1099,7 +1102,7 @@
        "field": "code"
       },
       "style": {
-       "fs": 2.4
+       "fs": 3
       },
       "rs": 2,
       "cs": 3
@@ -1113,7 +1116,7 @@
        "lang": 0
       },
       "style": {
-       "fs": 1.35
+       "fs": 1.5
       },
       "cs": 2
      },
@@ -1126,7 +1129,7 @@
        "lang": 1
       },
       "style": {
-       "fs": 1.35
+       "fs": 1.5
       },
       "cs": 2
      },
@@ -1163,10 +1166,14 @@
        "lang": 0
       },
       "style": {
-       "fs": 1.7,
+       "fs": 1.9,
        "bd": {
         "t": 0,
-        "r": 0,
+        "r": [
+         0.2,
+         "solid",
+         "#000000"
+        ],
         "b": 0,
         "l": 0
        }
@@ -1181,7 +1188,7 @@
        "lang": 1
       },
       "style": {
-       "fs": 1.7
+       "fs": 1.9
       }
      },
      {
@@ -1192,7 +1199,7 @@
        "field": "bodyAz"
       },
       "style": {
-       "fs": 2.8
+       "fs": 3.5
       },
       "rs": 2,
       "cs": 4
@@ -1205,77 +1212,10 @@
        "field": "bodyEn"
       },
       "style": {
-       "fs": 2.8
+       "fs": 3.5
       },
       "rs": 2,
       "cs": 3
-     },
-     {
-      "r": 6,
-      "c": 0,
-      "content": {
-       "type": "caption",
-       "key": "lamination",
-       "lang": 0
-      },
-      "style": {
-       "fs": 1.7
-      },
-      "rs": 2
-     },
-     {
-      "r": 6,
-      "c": 1,
-      "content": {
-       "type": "caption",
-       "key": "outside",
-       "lang": 0
-      },
-      "style": {
-       "fs": 1.9
-      },
-      "rs": 2
-     },
-     {
-      "r": 6,
-      "c": 2,
-      "content": {
-       "type": "field",
-       "field": "lamOutAz"
-      },
-      "style": {
-       "fs": 2.1,
-       "fill": "@hl"
-      },
-      "rs": 2,
-      "cs": 3
-     },
-     {
-      "r": 6,
-      "c": 5,
-      "content": {
-       "type": "caption",
-       "key": "inside",
-       "lang": 0
-      },
-      "style": {
-       "fs": 1.9
-      },
-      "rs": 2
-     },
-     {
-      "r": 6,
-      "c": 6,
-      "content": {
-       "type": "field",
-       "field": "lamInAz"
-      },
-      "style": {
-       "fs": 2.1,
-       "fill": "@hl"
-      },
-      "rs": 2,
-      "cs": 2
      },
      {
       "r": 8,
@@ -1286,7 +1226,9 @@
        "lang": 1
       },
       "style": {
-       "fs": 1.7
+       "fs": 1.9,
+       "lh": 1.05,
+       "fit": false
       },
       "rs": 2
      },
@@ -1299,7 +1241,9 @@
        "lang": 1
       },
       "style": {
-       "fs": 1.7
+       "fs": 1.7,
+       "lh": 1.05,
+       "fit": false
       },
       "rs": 2
      },
@@ -1311,7 +1255,9 @@
        "field": "lamOutEn"
       },
       "style": {
-       "fs": 2.1
+       "fs": 2.3,
+       "lh": 1.05,
+       "fit": false
       },
       "rs": 2,
       "cs": 3
@@ -1325,7 +1271,9 @@
        "lang": 1
       },
       "style": {
-       "fs": 1.7
+       "fs": 1.7,
+       "lh": 1.05,
+       "fit": false
       },
       "rs": 2
      },
@@ -1337,7 +1285,9 @@
        "field": "lamInEn"
       },
       "style": {
-       "fs": 2.1
+       "fs": 2.3,
+       "lh": 1.05,
+       "fit": false
       },
       "rs": 2,
       "cs": 2
@@ -1351,7 +1301,10 @@
        "lang": 0
       },
       "style": {
-       "fs": 1.7
+       "fs": 1.9,
+       "bd": {
+        "b": 0
+       }
       }
      },
      {
@@ -1363,7 +1316,7 @@
        "lang": 1
       },
       "style": {
-       "fs": 1.7
+       "fs": 1.9
       }
      },
      {
@@ -1374,7 +1327,7 @@
        "field": "length"
       },
       "style": {
-       "fs": 2.8,
+       "fs": 3,
        "fill": "@hl"
       },
       "rs": 2
@@ -1413,7 +1366,7 @@
        "field": "total"
       },
       "style": {
-       "fs": 2.8,
+       "fs": 3,
        "fill": "@hl"
       },
       "rs": 2
@@ -1451,7 +1404,7 @@
        "fmt": "0 \"kq\""
       },
       "style": {
-       "fs": 2.8
+       "fs": 3
       },
       "rs": 2
      },
@@ -1464,7 +1417,10 @@
        "lang": 0
       },
       "style": {
-       "fs": 1.6
+       "fs": 1.9,
+       "bd": {
+        "b": 0
+       }
       }
      },
      {
@@ -1476,7 +1432,7 @@
        "lang": 1
       },
       "style": {
-       "fs": 1.6
+       "fs": 1.9
       }
      },
      {
@@ -1682,10 +1638,77 @@
         0
        ]
       }
+     },
+     {
+      "r": 6,
+      "c": 0,
+      "content": {
+       "type": "caption",
+       "key": "lamination",
+       "lang": 0
+      },
+      "style": {
+       "fs": 1.9
+      },
+      "rs": 2
+     },
+     {
+      "r": 6,
+      "c": 1,
+      "content": {
+       "type": "caption",
+       "key": "outside",
+       "lang": 0
+      },
+      "style": {
+       "fs": 1.9
+      },
+      "rs": 2
+     },
+     {
+      "r": 6,
+      "c": 2,
+      "content": {
+       "type": "field",
+       "field": "lamOutAz"
+      },
+      "style": {
+       "fs": 2.3,
+       "fill": "@hl"
+      },
+      "rs": 2,
+      "cs": 3
+     },
+     {
+      "r": 6,
+      "c": 5,
+      "content": {
+       "type": "caption",
+       "key": "inside",
+       "lang": 0
+      },
+      "style": {
+       "fs": 1.9
+      },
+      "rs": 2
+     },
+     {
+      "r": 6,
+      "c": 6,
+      "content": {
+       "type": "field",
+       "field": "lamInAz"
+      },
+      "style": {
+       "fs": 2.3,
+       "fill": "@hl"
+      },
+      "rs": 2,
+      "cs": 2
      }
     ]
    }
   ]
  },
- "updatedAt": "2026-12-14T10:24:15.790Z"
+ "updatedAt": "2026-12-14T11:04:42.960Z"
 }
