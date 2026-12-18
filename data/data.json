@@ -1,5 +1,5 @@
 {
- "version": 37,
+ "version": 38,
  "company": {
   "madeIn": "Made in Azerbaijan",
   "phone": "+994505554141",
@@ -170,7 +170,10 @@
    "rubber": "r1",
    "image": "images/profiles/p09.jpg",
    "kgByColor": {
-    "c1": 1.49
+    "c1": 1.49,
+    "c2": 1.54,
+    "c3": 1.54,
+    "c4": 1.54
    }
   },
   {
@@ -183,7 +186,10 @@
    "rubber": "r1",
    "image": "images/profiles/p10.jpg",
    "kgByColor": {
-    "c1": 1.56
+    "c1": 1.56,
+    "c2": 1.62,
+    "c3": 1.62,
+    "c4": 1.62
    }
   },
   {
@@ -196,7 +202,10 @@
    "rubber": "r1",
    "image": "images/profiles/p11.jpg",
    "kgByColor": {
-    "c1": 1.53
+    "c1": 1.53,
+    "c2": 1.58,
+    "c3": 1.58,
+    "c4": 1.58
    }
   },
   {
@@ -222,7 +231,10 @@
    "rubber": "r1",
    "image": "images/profiles/p13.jpg",
    "kgByColor": {
-    "c1": 1.92
+    "c1": 1.92,
+    "c2": 1.99,
+    "c3": 1.99,
+    "c4": 1.99
    }
   },
   {
@@ -310,7 +322,10 @@
    "rubber": "r1",
    "image": "images/profiles/p20.jpg",
    "kgByColor": {
-    "c1": 1.265
+    "c1": 1.265,
+    "c2": 1.32,
+    "c3": 1.32,
+    "c4": 1.32
    }
   },
   {
@@ -323,7 +338,10 @@
    "rubber": "r1",
    "image": "images/profiles/p21.jpg",
    "kgByColor": {
-    "c1": 1.41
+    "c1": 1.41,
+    "c2": 1.46,
+    "c3": 1.46,
+    "c4": 1.46
    }
   },
   {
@@ -1710,5 +1728,5 @@
    }
   ]
  },
- "updatedAt": "2026-12-14T11:27:16.598Z"
+ "updatedAt": "2026-12-18T08:20:15.105Z"
 }
