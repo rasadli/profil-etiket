@@ -1,5 +1,5 @@
 {
- "version": 39,
+ "version": 40,
  "company": {
   "madeIn": "Made in Azerbaijan",
   "phone": "+994505554141",
@@ -263,7 +263,10 @@
    "rubber": "r1",
    "image": "",
    "kgByColor": {
-    "c1": 1.24
+    "c1": 1.24,
+    "c2": 1.275,
+    "c3": 1.275,
+    "c4": 1.275
    }
   },
   {
@@ -272,9 +275,15 @@
    "az": "ORTA BAĞLANTI (E7T)",
    "en": "MULLION",
    "code": "-----",
-   "kgPerM": null,
+   "kgPerM": 1.35,
    "rubber": "r1",
-   "image": ""
+   "image": "",
+   "kgByColor": {
+    "c1": 1.35,
+    "c2": 1.405,
+    "c3": 1.405,
+    "c4": 1.405
+   }
   },
   {
    "id": "p17",
@@ -282,9 +291,15 @@
    "az": "PƏNCƏRƏ QANAD (E7T)",
    "en": "WINDOW SASH",
    "code": "-----",
-   "kgPerM": null,
+   "kgPerM": 1.405,
    "rubber": "r1",
-   "image": ""
+   "image": "",
+   "kgByColor": {
+    "c1": 1.405,
+    "c2": 1.455,
+    "c3": 1.455,
+    "c4": 1.455
+   }
   },
   {
    "id": "p18",
@@ -292,9 +307,15 @@
    "az": "QAPI QANAD (E7T)",
    "en": "DOOR SASH",
    "code": "-----",
-   "kgPerM": null,
+   "kgPerM": 1.71,
    "rubber": "r1",
-   "image": ""
+   "image": "",
+   "kgByColor": {
+    "c1": 1.71,
+    "c2": 1.77,
+    "c3": 1.77,
+    "c4": 1.77
+   }
   },
   {
    "id": "p19",
@@ -1730,5 +1751,5 @@
    }
   ]
  },
- "updatedAt": "2026-12-21T05:56:33.532Z"
+ "updatedAt": "2026-12-22T08:11:44.498Z"
 }
