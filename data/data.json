@@ -1,5 +1,5 @@
 {
- "version": 40,
+ "version": 41,
  "company": {
   "madeIn": "Made in Azerbaijan",
   "phone": "+994505554141",
@@ -256,12 +256,12 @@
   {
    "id": "p15",
    "series": "s3",
-   "az": "ÇƏRÇİVƏ (E7T)",
+   "az": "ÇƏRÇİVƏ ( L )",
    "en": "FRAME",
    "code": "-----",
    "kgPerM": 1.24,
    "rubber": "r1",
-   "image": "",
+   "image": "images/profiles/p15-mxyfh062.jpg",
    "kgByColor": {
     "c1": 1.24,
     "c2": 1.275,
@@ -272,12 +272,12 @@
   {
    "id": "p16",
    "series": "s3",
-   "az": "ORTA BAĞLANTI (E7T)",
+   "az": "ORTA BAĞLANTI ( T )",
    "en": "MULLION",
    "code": "-----",
    "kgPerM": 1.35,
    "rubber": "r1",
-   "image": "",
+   "image": "images/profiles/p16-mxyfg44c.jpg",
    "kgByColor": {
     "c1": 1.35,
     "c2": 1.405,
@@ -1751,5 +1751,5 @@
    }
   ]
  },
- "updatedAt": "2026-12-22T08:11:44.498Z"
+ "updatedAt": "2026-12-22T08:14:29.133Z"
 }
