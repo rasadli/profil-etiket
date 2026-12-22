@@ -1,5 +1,5 @@
 {
- "version": 41,
+ "version": 42,
  "company": {
   "madeIn": "Made in Azerbaijan",
   "phone": "+994505554141",
@@ -288,12 +288,12 @@
   {
    "id": "p17",
    "series": "s3",
-   "az": "PƏNCƏRƏ QANAD (E7T)",
+   "az": "PƏNCƏRƏ QANAD ( Z40 )",
    "en": "WINDOW SASH",
    "code": "-----",
    "kgPerM": 1.405,
    "rubber": "r1",
-   "image": "",
+   "image": "images/profiles/p17-mxyfpss4.jpg",
    "kgByColor": {
     "c1": 1.405,
     "c2": 1.455,
@@ -304,12 +304,12 @@
   {
    "id": "p18",
    "series": "s3",
-   "az": "QAPI QANAD (E7T)",
+   "az": "QAPI QANAD ( Z80 )",
    "en": "DOOR SASH",
    "code": "-----",
    "kgPerM": 1.71,
    "rubber": "r1",
-   "image": "",
+   "image": "images/profiles/p18-mxyfqag4.jpg",
    "kgByColor": {
     "c1": 1.71,
     "c2": 1.77,
@@ -1751,5 +1751,5 @@
    }
   ]
  },
- "updatedAt": "2026-12-22T08:14:29.133Z"
+ "updatedAt": "2026-12-22T08:22:03.543Z"
 }
